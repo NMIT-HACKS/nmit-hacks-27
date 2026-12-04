@@ -6,9 +6,9 @@ const HeroSec = () => {
             <div>
                 <NavbarComp />
             </div>
-            <h1>
-                HERO SECTION
-            </h1>
+            <h1 className="pt-24 text-center text-4xl font-bold tracking-wider md:text-6xl">
+    HERO SECTION
+</h1>
         </div>
     )
 }
