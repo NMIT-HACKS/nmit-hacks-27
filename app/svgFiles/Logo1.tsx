@@ -1,0 +1,17 @@
+const Logo1 = () => {
+    return (
+        <svg viewBox="0 0 1000 100" role="img" aria-label="NMIT HACKS" >
+            <path d="M0 0 H22 L77 74 V0 H95 V100 H73 L18 26 V100 H0 Z" />
+            <path d="M115 0 H137 L175 56 L213 0 H235 V100 H217 V30 L181 82 H169 L133 30 V100 H115 Z" />
+            <path d="M255 0 H274 V100 H255 Z" />
+            <path d="M292 0 H388 V18 H349 V100 H331 V18 H292 Z" />
+            <path d="M442 0 H460 V38 H518 V0 H536 V100 H518 V56 H460 V100 H442 Z" />
+            <path d="M596 0 H614 L654 100 H634 L605 24 L576 100 H556 Z" />
+            <path d="M696 0 H766 V18 H698 Q690 18 690 26 V74 Q690 82 698 82 H766 V100 H696 Q672 100 672 76 V24 Q672 0 696 0 Z" />
+            <path d="M786 0 H804 V44 L856 0 H881 L821 50 L882 100 H856 L804 56 V100 H786 Z" />
+            <path d="M1000 0 H924 Q902 0 902 22 V37 Q902 59 924 59 H976 Q982 59 982 65 V76 Q982 82 976 82 H902 V100 H978 Q1000 100 1000 78 V63 Q1000 41 978 41 H926 Q920 41 920 35 V24 Q920 18 926 18 H1000 Z" />
+        </svg>
+    );
+}
+
+export default Logo1;
