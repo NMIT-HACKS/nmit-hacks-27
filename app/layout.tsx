@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Space_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScrolling from "./animations/SmoothScrolling";
+import CustomCursor from "./components/CustomCursor";
+import CustomScrollbar from "./components/CustomScrollbar";
 
 const spaceMono = Space_Mono({
     variable: "--font-space-mono",
@@ -18,6 +20,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html lang="en" className={`${spaceMono.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col font-mono">
+                <CustomCursor />
+                <CustomScrollbar />
                 <SmoothScrolling>{children}</SmoothScrolling>
             </body>
         </html>
