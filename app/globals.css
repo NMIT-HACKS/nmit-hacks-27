@@ -6,3 +6,25 @@
     --color-primary-light: #F7F4EE;
     --color-primary-dark: #0F0B14;
 }
+
+/* Hide native page scrollbar in favor of CustomScrollbar */
+html,
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* Hide native cursor on fine-pointer devices when CustomCursor is active */
+@media (any-pointer: fine) {
+    html.custom-cursor-active,
+    html.custom-cursor-active * {
+        cursor: none !important;
+    }
+}
