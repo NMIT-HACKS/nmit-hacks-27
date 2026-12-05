@@ -84,11 +84,9 @@ const PreSponsorshipSec = () => {
             <div className="max-w-7xl mx-auto relative">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                     <div className="relative max-w-2xl">
-                        <div className="flex flex-wrap items-center gap-3 relative">
-                            <span className="absolute -top-6 -left-10 -rotate-8 rounded-full border-2 border-primary-dark bg-primary text-primary-light px-3 py-0.5 text-[11px] font-bold tracking-wider uppercase shadow-[2px_2px_0px_#0F0B14]">
-                                PARTNER WITH US
-                            </span>
-                        </div>
+                        <span className="inline-block rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
+                            PARTNER WITH US
+                        </span>
                         <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
                             Back the developers
                             <br />
