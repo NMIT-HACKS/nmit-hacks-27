@@ -178,23 +178,17 @@ const FAQSec = () => {
         >
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                 <div className="lg:col-span-5 lg:sticky lg:top-24">
-                    <div className="flex flex-wrap items-center gap-3 relative">
-                        <span className="absolute top-1 -left-10 -rotate-8 rounded-full border-2 border-primary-dark bg-primary text-primary-light px-3 py-0.5 text-[11px] font-bold tracking-wider uppercase shadow-[2px_2px_0px_0px_#0F0B14]">
-                            NO JARGON
-                        </span>
-                    </div>
+                    <span className="inline-block rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
+                        NO JARGON
+                    </span>
 
                     <h2
                         id="faq-heading"
-                        className="mt-6 text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.05] text-primary-dark"
+                        className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.05] text-primary-dark"
                     >
                         Frequently asked{" "}
                         <span className="relative inline-block">
                             <span className="relative z-10">Questions</span>
-                            <span
-                                aria-hidden="true"
-                                className="absolute left-0 bottom-0 h-2 w-full bg-secondary -rotate-2 z-0 border rounded-full border-primary-dark"
-                            />
                         </span>
                     </h2>
 

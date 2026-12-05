@@ -12,7 +12,7 @@ const FOOTER_LINKS = [
 
 const FooterSec = () => {
     return (
-        <footer className="relative bg-primary-dark text-primary-light border-t-2 border-primary-dark pt-12 sm:pt-16 pb-0 overflow-hidden">
+        <footer className="relative bg-primary-dark text-primary-light pt-12 sm:pt-16 pb-0 overflow-hidden">
             <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8">
                     <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
@@ -30,7 +30,7 @@ const FooterSec = () => {
 
                 <div className="border-t border-primary-light/15 pt-6 pb-10 sm:pb-14 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-primary-light/55">
                     <p>&copy; 2027 NMIT Hacks. All rights reserved.</p>
-                    <p>Made with 💛 by NMIT Hacks</p>
+                    <p>Made with 💛 by Team NMIT Hacks</p>
                 </div>
             </div>
 
