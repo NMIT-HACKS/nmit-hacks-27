@@ -140,16 +140,14 @@ const BrochureSec = () => {
             <div className="max-w-6xl mx-auto">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                     <div>
-                        <div className="flex flex-wrap items-center gap-3 relative">
-                            <span className="absolute -top-6 -left-10 -rotate-8 rounded-full border-2 border-primary-dark bg-primary text-primary-light px-3 py-0.5 text-[11px] font-bold tracking-wider uppercase shadow-[2px_2px_0px_0px_#0F0B14]">
-                                OFFICIAL BROCHURE
-                            </span>
-                        </div>
+                        <span className="inline-block rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
+                            OFFICIAL BROCHURE
+                        </span>
                         <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
                             Event &amp; Sponsor Brochure.
                         </h2>
                         <p className="mt-3 font-sans text-sm sm:text-base text-primary-dark/75 max-w-xl leading-relaxed">
-                            Browse the full 10th Edition deck below—schedule, tracks, campus reach, and sponsorship perks—or download a copy.
+                            Browse the full 10th Edition deck below: schedule, tracks, campus reach, and sponsorship perks or download a copy.
                         </p>
                     </div>
 
