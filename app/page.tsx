@@ -1,4 +1,3 @@
-import RibbonComp from "./components/RibbonComp";
 import AboutSec from "./sections/AboutSec";
 import BrochureSec from "./sections/BrochureSec";
 import ContactSec from "./sections/ContactSec";
@@ -15,13 +14,14 @@ import PrizesSec from "./sections/PrizesSec";
 import SponsorsSec from "./sections/SponsorsSec";
 import TeamSec from "./sections/TeamSec";
 import TracksSec from "./sections/TracksSec";
+import RibbonSec from "./sections/RibbonSec";
 
 
 export default function Home() {
     return (
         <div className="bg-primary-light">
             <HeroSec />
-            <RibbonComp />
+            <RibbonSec />
             <AboutSec />
             <GallerySec />
             <TracksSec />

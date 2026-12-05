@@ -36,7 +36,7 @@ const ribbonAnimationStyles = `
 }
 `;
 
-export function InfiniteRibbon({
+export function InfiniteRibbonComp({
     repeat = 5,
     duration = 10,
     reverse = false,
