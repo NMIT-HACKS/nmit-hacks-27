@@ -5,6 +5,9 @@
     --color-secondary: #FFB458;
     --color-primary-light: #F7F4EE;
     --color-primary-dark: #0F0B14;
+
+    --font-sans: var(--font-space-mono), monospace;
+    --font-mono: var(--font-space-mono), monospace;
 }
 
 /* Hide native page scrollbar in favor of CustomScrollbar */

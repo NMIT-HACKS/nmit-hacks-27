@@ -14,6 +14,7 @@ import SponsorsSec from "./sections/SponsorsSec";
 import TeamSec from "./sections/TeamSec";
 import TracksSec from "./sections/TracksSec";
 import RibbonSec from "./sections/RibbonSec";
+import CountdownSec from "./sections/CountdownSec";
 
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
             <HeroSec />
             <RibbonSec />
             <AboutSec />
+            <CountdownSec />
             <GallerySec />
             <TracksSec />
             <PrizesSec />
