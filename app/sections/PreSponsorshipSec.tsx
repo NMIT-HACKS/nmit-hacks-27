@@ -1,6 +1,7 @@
 import CurvedStepArrow from "../svgFiles/CurvedStepArrow";
 import SparkleIcon from "../svgFiles/SparkleIcon";
 import SponsorChart from "../components/SponsorChart";
+import DownloadIcon from "../svgFiles/DownloadIcon";
 
 const SLABS = [
     {
@@ -90,20 +91,31 @@ const PreSponsorshipSec = () => {
                         <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
                             Back the developers
                             <br />
-                            shaping what&apos;s next.
+                            shaping what's next.
                         </h2>
                         <p className="mt-4 font-sans text-sm sm:text-base text-primary-dark/75 max-w-lg leading-relaxed">
                             Put your APIs, tools, and brand in front of 9,000+ applicants and 3.5L+ social reach during our 48-hour 10th Edition sprint at NMIT Bengaluru.
                         </p>
                     </div>
 
-                    <a
-                        href="#contact"
-                        className="shrink-0 w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-primary-dark text-primary-light px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458]"
-                    >
-                        <span>Become a Sponsor</span>
-                        <span>↗</span>
-                    </a>
+                    <div className="flex flex-wrap items-center gap-3 shrink-0">
+                        <a
+                            href="/assets/brochure.pdf"
+                            download="NMIT-Hacks-27-Brochure.pdf"
+                            className="w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#0F0B14] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#0F0B14] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                        >
+                            <span>Download Brochure</span>
+                            <span><DownloadIcon /></span>
+                        </a>
+
+                        <a
+                            href="#contact"
+                            className="w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-primary-dark text-primary-light px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                        >
+                            <span>Become a Sponsor</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
                 </div>
 
                 {/* 4 Sponsorship Slabs */}
@@ -116,7 +128,6 @@ const PreSponsorshipSec = () => {
                             key={slab.name}
                             className={`relative rounded-3xl border-2 border-primary-dark p-6 flex flex-col justify-between transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 ${slab.card}`}
                         >
-
                             <div>
                                 <div className="flex items-start justify-between gap-2">
                                     <span className={`text-5xl font-black leading-none tracking-tight ${slab.numColor}`}>

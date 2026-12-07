@@ -1,5 +1,4 @@
 import AboutSec from "./sections/AboutSec";
-import BrochureSec from "./sections/BrochureSec";
 import ContactSec from "./sections/ContactSec";
 import EventTimelineSec from "./sections/EventTimelineSec";
 import FAQSec from "./sections/FAQSec";
@@ -28,7 +27,6 @@ export default function Home() {
             <PrizesSec />
             <PreSponsorshipSec />
             <SponsorsSec />
-            <BrochureSec />
             <EventTimelineSec />
             <PastTimelineSec />
             <TeamSec />
