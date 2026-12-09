@@ -3,36 +3,43 @@
 import Image from "next/image";
 import { useState } from "react";
 import SparkleIcon from "../svgFiles/SparkleIcon";
+import ArrowLeftIcon from "../svgFiles/ArrowLeftIcon";
+import ArrowRightIcon from "../svgFiles/ArrowRightIcon";
 
-const EDITIONS = ["ALL", "9TH '25", "8TH '24", "7TH '23"];
+const EDITIONS = ["9TH '26", "8TH '25", "7TH '24"];
 
 const PHOTOS = [
-    { id: "01", edition: "9TH '25", url: "/assets/Gallery/demo.jpg" },
-    { id: "02", edition: "9TH '25", url: "" },
-    { id: "03", edition: "9TH '25", url: "" },
-    { id: "04", edition: "8TH '24", url: "" },
-    { id: "05", edition: "8TH '24", url: "" },
-    { id: "06", edition: "8TH '24", url: "" },
-    { id: "07", edition: "7TH '23", url: "" },
-    { id: "08", edition: "7TH '23", url: "" },
+    { id: "01", edition: "9TH '26", url: "/assets/gallery/2026/1.webp" },
+    { id: "02", edition: "9TH '26", url: "/assets/gallery/2026/2.webp" },
+    { id: "03", edition: "9TH '26", url: "/assets/gallery/2026/3.webp" },
+    { id: "04", edition: "9TH '26", url: "/assets/gallery/2026/4.webp" },
+
+    { id: "06", edition: "8TH '25", url: "/assets/gallery/2025/1.webp" },
+    { id: "07", edition: "8TH '25", url: "/assets/gallery/2025/2.webp" },
+    { id: "08", edition: "8TH '25", url: "/assets/gallery/2025/3.webp" },
+    { id: "09", edition: "8TH '25", url: "/assets/gallery/2025/4.webp" },
+
+    { id: "11", edition: "7TH '24", url: "/assets/gallery/2024/1.webp" },
+    { id: "12", edition: "7TH '24", url: "/assets/gallery/2024/2.webp" },
+    { id: "13", edition: "7TH '24", url: "/assets/gallery/2024/3.webp" },
+    { id: "14", edition: "7TH '24", url: "/assets/gallery/2024/4.webp" },
 ];
 
 const GallerySec = () => {
-    const [edition, setEdition] = useState("ALL");
     const [active, setActive] = useState(0);
     const [showAll, setShowAll] = useState(false);
 
-    const filtered = edition === "ALL" ? PHOTOS : PHOTOS.filter((p) => p.edition === edition);
-    const current = filtered[active] || filtered[0];
-    const thumbs = filtered.slice(0, 4);
+    const current = PHOTOS[active];
+    const edition = current.edition;
+    const thumbs = PHOTOS.filter((p) => p.edition === edition);
+    const filtered = thumbs;
 
     const selectEdition = (next: string) => {
-        setEdition(next);
-        setActive(0);
+        setActive(PHOTOS.findIndex((p) => p.edition === next));
     };
 
     const step = (dir: number) => {
-        setActive((prev) => (prev + dir + filtered.length) % filtered.length);
+        setActive((prev) => (prev + dir + PHOTOS.length) % PHOTOS.length);
     };
 
     return (
@@ -58,10 +65,10 @@ const GallerySec = () => {
                             PAST EDITIONS
                         </span>
                         <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
-                            Captured on the floor.
+                            Some of our moments.
                         </h2>
                         <p className="mt-3 font-sans text-sm sm:text-base text-primary-light/85 max-w-md leading-relaxed">
-                            Nine editions of late-night commits, hardware hacks, and demo-day wins—stacked into one deck.
+                            Unfiltered frames from past NMIT Hacks editions.
                         </p>
                     </div>
 
@@ -72,8 +79,8 @@ const GallerySec = () => {
                                 type="button"
                                 onClick={() => selectEdition(item)}
                                 className={`rounded-full border-2 border-primary-dark px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all duration-150 cursor-pointer ${edition === item
-                                        ? "bg-secondary text-primary-dark shadow-[3px_3px_0px_#0F0B14]"
-                                        : "bg-primary-dark text-primary-light hover:bg-white hover:text-primary-dark"
+                                    ? "bg-secondary text-primary-dark shadow-[3px_3px_0px_#0F0B14]"
+                                    : "bg-primary-dark text-primary-light hover:bg-white hover:text-primary-dark"
                                     }`}
                             >
                                 {item}
@@ -96,6 +103,7 @@ const GallerySec = () => {
                                         src={current.url}
                                         alt={`NMIT Hacks ${current.edition}`}
                                         fill
+                                        priority
                                         sizes="(max-width: 1024px) 100vw, 60vw"
                                         className="object-cover"
                                     />
@@ -116,17 +124,17 @@ const GallerySec = () => {
                                         type="button"
                                         onClick={() => step(-1)}
                                         aria-label="Previous photo"
-                                        className="h-9 w-9 rounded-full border-2 border-primary-dark bg-white text-sm font-bold shadow-[2px_2px_0px_#0F0B14] hover:bg-secondary transition-colors cursor-pointer"
+                                        className="h-9 w-9 rounded-full border-2 border-primary-dark bg-white text-sm font-bold shadow-[2px_2px_0px_#0F0B14] hover:bg-secondary transition-colors cursor-pointer flex justify-center items-center"
                                     >
-                                        ←
+                                        <ArrowLeftIcon />
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => step(1)}
                                         aria-label="Next photo"
-                                        className="h-9 w-9 rounded-full border-2 border-primary-dark bg-secondary text-sm font-bold shadow-[2px_2px_0px_#0F0B14] hover:bg-primary hover:text-primary-light transition-colors cursor-pointer"
+                                        className="h-9 w-9 rounded-full border-2 border-primary-dark bg-white text-sm font-bold shadow-[2px_2px_0px_#0F0B14] hover:bg-secondary transition-colors cursor-pointer flex justify-center items-center"
                                     >
-                                        →
+                                        <ArrowRightIcon />
                                     </button>
                                 </div>
                             </div>
@@ -135,16 +143,16 @@ const GallerySec = () => {
 
                     <div className="lg:col-span-5 space-y-4">
                         <div className="grid grid-cols-2 gap-3.5">
-                            {thumbs.map((item, idx) => {
-                                const isCurrent = active === idx;
+                            {thumbs.map((item) => {
+                                const isCurrent = current.id === item.id;
                                 return (
                                     <button
                                         key={item.id}
                                         type="button"
-                                        onClick={() => setActive(idx)}
+                                        onClick={() => setActive(PHOTOS.findIndex((p) => p.id === item.id))}
                                         className={`text-left rounded-2xl border-2 border-primary-dark p-2.5 transition-all duration-150 cursor-pointer ${isCurrent
-                                                ? "bg-secondary text-primary-dark shadow-[4px_4px_0px_#0F0B14] -translate-y-0.5"
-                                                : "bg-primary-light text-primary-dark hover:bg-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0F0B14]"
+                                            ? "bg-secondary text-primary-dark shadow-[4px_4px_0px_#0F0B14] -translate-y-0.5"
+                                            : "bg-primary-light text-primary-dark hover:bg-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0F0B14]"
                                             }`}
                                     >
                                         <div className="relative aspect-4/3 rounded-xl border border-primary-dark overflow-hidden bg-primary-dark text-primary-light flex items-end p-2.5">
@@ -166,15 +174,6 @@ const GallerySec = () => {
                                 );
                             })}
                         </div>
-
-                        <button
-                            type="button"
-                            onClick={() => setShowAll(true)}
-                            className="w-full rounded-full border-2 border-primary-dark bg-secondary text-primary-dark py-3 px-5 text-sm font-bold flex items-center justify-between shadow-[4px_4px_0px_#0F0B14] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#0F0B14] cursor-pointer"
-                        >
-                            <span>{`Browse all ${filtered.length} moments`}</span>
-                            <span>↗</span>
-                        </button>
                     </div>
                 </div>
             </div>
