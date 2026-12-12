@@ -1,3 +1,8 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BlackboardLogo from "../svgFiles/sponsorLogos/BlackboardLogo";
 import DevfolioLogo from "../svgFiles/sponsorLogos/DevfolioLogo";
 import ElevenlabLogo from "../svgFiles/sponsorLogos/ElevenlabLogo";
@@ -19,7 +24,6 @@ import VultrLogo from "../svgFiles/sponsorLogos/VultrLogo";
 const DIAMOND_SPONSOR = {
     name: "ABC1",
     short: "LOGO",
-    role: "Cloud & AI Infrastructure Partner",
     note: "Co-hosting the 10th Edition and powering GPU & cloud credits for every finalist team.",
     href: "#contact",
 };
@@ -68,27 +72,91 @@ const PAST_SPONSORS = [
 ];
 
 const SponsorsSec = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+
+    useLayoutEffect(() => {
+        const section = sectionRef.current;
+        if (!section) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                defaults: { ease: "power4.out" },
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 85%",
+                    once: true,
+                },
+            });
+
+            tl.fromTo(
+                ".sponsor-intro",
+                { autoAlpha: 0, y: 30 },
+                { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.6, clearProps: "transform" }
+            )
+                .fromTo(
+                    ".sponsor-label",
+                    { autoAlpha: 0, x: -16 },
+                    { autoAlpha: 1, x: 0, stagger: 0.08, duration: 0.5, clearProps: "transform" },
+                    "-=0.3"
+                )
+                .fromTo(
+                    ".sponsor-diamond",
+                    { autoAlpha: 0, y: 40, scale: 0.98 },
+                    { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, clearProps: "transform" },
+                    "-=0.3"
+                )
+                .fromTo(
+                    ".sponsor-card",
+                    { autoAlpha: 0, y: 30 },
+                    { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.6, clearProps: "transform" },
+                    "-=0.3"
+                )
+                .fromTo(
+                    ".sponsor-past",
+                    { autoAlpha: 0, scale: 0.85 },
+                    {
+                        autoAlpha: 1,
+                        scale: 1,
+                        stagger: 0.03,
+                        duration: 0.4,
+                        ease: "back.out(2)",
+                        clearProps: "transform",
+                    },
+                    "-=0.2"
+                );
+        }, section);
+
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section id="sponsors" className="bg-primary-light text-primary-dark pt-20 md:pt-28">
+        <section
+            ref={sectionRef}
+            id="sponsors"
+            className="bg-primary-light text-primary-dark border-t-2 border-primary-dark pt-20 md:pt-28"
+        >
             <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-14">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                     <div>
-                        <span className="inline-block rounded-full border-2 border-primary-dark bg-secondary px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
+                        <span className="sponsor-intro inline-block rounded-full border-2 border-primary-dark bg-secondary px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
                             OUR SPONSORS
                         </span>
-                        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
+                        <h2 className="sponsor-intro text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
                             Powered by teams
                             <br />
                             backing the build.
                         </h2>
                     </div>
-                    <p className="max-w-sm font-sans text-sm sm:text-base text-primary-dark/75 leading-relaxed">
+                    <p className="sponsor-intro max-w-sm font-sans text-sm sm:text-base text-primary-dark/75 leading-relaxed">
                         Industry leaders and developer platforms fueling NMIT Hacks 10th Edition with mentorship, APIs, and prizes.
                     </p>
                 </div>
 
                 <div className="mb-12">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="sponsor-label flex items-center gap-3 mb-4">
                         <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                             {"DIAMOND SPONSOR"}
                         </span>
@@ -97,7 +165,7 @@ const SponsorsSec = () => {
 
                     <a
                         href={DIAMOND_SPONSOR.href}
-                        className="group block rounded-3xl border-2 border-primary-dark bg-primary text-primary-light p-7 sm:p-10 shadow-[8px_8px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[10px_10px_0px_#0F0B14]"
+                        className="sponsor-diamond group block rounded-3xl border-2 border-primary-dark bg-primary text-primary-light p-7 sm:p-10 shadow-[8px_8px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[10px_10px_0px_#0F0B14]"
                     >
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                             <div className="flex items-start sm:items-center gap-5">
@@ -118,9 +186,6 @@ const SponsorsSec = () => {
                             </div>
 
                             <div className="flex items-center justify-between lg:flex-col lg:items-end gap-3 shrink-0">
-                                <span className="text-xs uppercase tracking-wider text-secondary font-bold">
-                                    {DIAMOND_SPONSOR.role}
-                                </span>
                                 <span className="inline-flex items-center gap-2 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-5 py-2.5 text-xs font-bold shadow-[3px_3px_0px_#0F0B14] group-hover:translate-x-0.5 transition-transform">
                                     Partner Spotlight ↗
                                 </span>
@@ -130,7 +195,7 @@ const SponsorsSec = () => {
                 </div>
 
                 <div className="mb-12">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="sponsor-label flex items-center gap-3 mb-4">
                         <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                             {"PLATINUM SPONSORS"}
                         </span>
@@ -142,7 +207,7 @@ const SponsorsSec = () => {
                             <a
                                 key={sponsor.name}
                                 href={sponsor.href}
-                                className="group rounded-3xl border-2 border-primary-dark bg-secondary text-primary-dark p-6 sm:p-8 min-h-44 flex flex-col justify-between shadow-[6px_6px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0px_#0F0B14]"
+                                className="sponsor-card group rounded-3xl border-2 border-primary-dark bg-secondary text-primary-dark p-6 sm:p-8 min-h-44 flex flex-col justify-between shadow-[6px_6px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0px_#0F0B14]"
                             >
                                 <div className="flex items-start justify-between gap-4">
                                     <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border-2 border-primary-dark bg-primary-dark text-secondary text-base font-black">
@@ -172,7 +237,7 @@ const SponsorsSec = () => {
                 </div>
 
                 <div className="mb-12">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="sponsor-label flex items-center gap-3 mb-4">
                         <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                             {"GOLD SPONSORS"}
                         </span>
@@ -184,7 +249,7 @@ const SponsorsSec = () => {
                             <a
                                 key={sponsor.name}
                                 href={sponsor.href}
-                                className="group rounded-2xl border-2 border-primary-dark bg-white text-primary-dark p-5 sm:p-6 flex flex-col justify-between min-h-34 shadow-[4px_4px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#0F0B14]"
+                                className="sponsor-card group rounded-2xl border-2 border-primary-dark bg-white text-primary-dark p-5 sm:p-6 flex flex-col justify-between min-h-34 shadow-[4px_4px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#0F0B14]"
                             >
                                 <div className="flex items-center justify-between gap-3">
                                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-primary-dark bg-primary text-secondary text-xs font-bold">
@@ -214,7 +279,7 @@ const SponsorsSec = () => {
                 </div>
 
                 <div className="pb-20">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="sponsor-label flex items-center gap-3 mb-4">
                         <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
                             {"SILVER SPONSORS"}
                         </span>
@@ -226,7 +291,7 @@ const SponsorsSec = () => {
                             <a
                                 key={sponsor.name}
                                 href={sponsor.href}
-                                className="group rounded-xl border-2 border-primary-dark bg-primary-light px-4 py-3.5 flex items-center justify-between gap-3 transition-all duration-150 hover:bg-white hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F0B14]"
+                                className="sponsor-card group rounded-xl border-2 border-primary-dark bg-primary-light px-4 py-3.5 flex items-center justify-between gap-3 transition-all duration-150 hover:bg-white hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F0B14]"
                             >
                                 <div className="flex items-center gap-2.5 min-w-0">
                                     <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-primary-dark bg-primary-dark/10 text-[10px] font-bold">
@@ -245,7 +310,7 @@ const SponsorsSec = () => {
 
             <div className="bg-primary-dark text-primary-light border-t-2 border-primary-dark py-16 sm:py-20 px-5 sm:px-8 lg:px-14">
                 <div className="max-w-5xl mx-auto">
-                    <p className="text-center text-xs uppercase tracking-[0.22em] text-primary-light/50 mb-10">
+                    <p className="sponsor-intro text-center text-xs uppercase tracking-[0.22em] text-primary-light/50 mb-10">
                         Our Past Sponsors & Community Partners
                     </p>
 
@@ -259,7 +324,7 @@ const SponsorsSec = () => {
                             return (
                                 <div
                                     key={trimmedName || `past-sponsor-${idx}`}
-                                    className="inline-flex items-center gap-3 rounded-xl bg-primary-light text-primary-dark px-4 py-2.5 grayscale opacity-75 hover:opacity-100 transition-opacity duration-200 select-none"
+                                    className="sponsor-past inline-flex items-center gap-3 rounded-xl bg-primary-light text-primary-dark px-4 py-2.5 grayscale opacity-75 hover:opacity-100 transition-opacity duration-200 select-none"
                                 >
                                     {hasLogo && (
                                         <span className="inline-flex items-center justify-center shrink-0 [&_svg]:h-6 [&_svg]:w-auto [&_svg]:max-w-24">

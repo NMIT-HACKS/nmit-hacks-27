@@ -1,6 +1,11 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CurvedStepArrow from "../svgFiles/CurvedStepArrow";
 import SparkleIcon from "../svgFiles/SparkleIcon";
-import SponsorChart from "../components/SponsorChart";
+import SponsorChart from "../svgFiles/SponsorChart";
 import DownloadIcon from "../svgFiles/DownloadIcon";
 
 const SLABS = [
@@ -80,20 +85,84 @@ const SLABS = [
 ];
 
 const PreSponsorshipSec = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+
+    useLayoutEffect(() => {
+        if (!sectionRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const ctx = gsap.context(() => {
+            const slabs = Array.from(
+                sectionRef.current!.querySelectorAll<HTMLElement>(".sponsor-slab")
+            );
+            const arrows = Array.from(
+                sectionRef.current!.querySelectorAll<HTMLElement>(".sponsor-arrow")
+            );
+
+            const tl = gsap.timeline({
+                defaults: { ease: "power4.out" },
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 85%",
+                    once: true,
+                },
+            });
+
+            tl.fromTo(
+                ".sponsor-intro, .sponsor-cta",
+                { autoAlpha: 0, y: 30 },
+                { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.6, clearProps: "transform" }
+            );
+
+            slabs.forEach((slab, i) => {
+                tl.fromTo(
+                    slab,
+                    { autoAlpha: 0, y: 40 },
+                    { autoAlpha: 1, y: 0, duration: 0.6, clearProps: "transform" },
+                    i === 0 ? "-=0.3" : "-=0.1"
+                );
+
+                const arrow = arrows[i];
+                if (arrow && window.getComputedStyle(arrow).display !== "none") {
+                    tl.fromTo(
+                        arrow,
+                        { autoAlpha: 0, scale: 0.5 },
+                        {
+                            autoAlpha: 1,
+                            scale: 1,
+                            duration: 0.4,
+                            ease: "back.out(2)",
+                            clearProps: "transform",
+                        },
+                        "-=0.1"
+                    );
+                }
+            });
+        }, sectionRef);
+
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section id="sponsor-slabs" className="relative bg-primary-light text-primary-dark py-20 md:py-28 px-5 sm:px-8 lg:px-14 overflow-x-clip">
+        <section
+            ref={sectionRef}
+            id="sponsor-slabs"
+            className="relative bg-primary-light text-primary-dark py-20 md:py-28 px-5 sm:px-8 lg:px-14 overflow-x-clip"
+        >
             <div className="max-w-7xl mx-auto relative">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                     <div className="relative max-w-2xl">
-                        <span className="inline-block rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
+                        <span className="sponsor-intro inline-block rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
                             PARTNER WITH US
                         </span>
-                        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
+                        <h2 className="sponsor-intro text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
                             Back the developers
                             <br />
                             shaping what's next.
                         </h2>
-                        <p className="mt-4 font-sans text-sm sm:text-base text-primary-dark/75 max-w-lg leading-relaxed">
+                        <p className="sponsor-intro mt-4 font-sans text-sm sm:text-base text-primary-dark/75 max-w-lg leading-relaxed">
                             Put your APIs, tools, and brand in front of 9,000+ applicants and 3.5L+ social reach during our 48-hour 10th Edition sprint at NMIT Bengaluru.
                         </p>
                     </div>
@@ -102,7 +171,7 @@ const PreSponsorshipSec = () => {
                         <a
                             href="/assets/brochure.pdf"
                             download="NMIT-Hacks-27-Brochure.pdf"
-                            className="w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#0F0B14] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#0F0B14] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                            className="sponsor-cta w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#0F0B14] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#0F0B14] active:translate-x-1 active:translate-y-1 active:shadow-none"
                         >
                             <span>Download Brochure</span>
                             <span><DownloadIcon /></span>
@@ -110,7 +179,7 @@ const PreSponsorshipSec = () => {
 
                         <a
                             href="#contact"
-                            className="w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-primary-dark text-primary-light px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                            className="sponsor-cta w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-primary-dark text-primary-light px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458] active:translate-x-1 active:translate-y-1 active:shadow-none"
                         >
                             <span>Become a Sponsor</span>
                             <span>↗</span>
@@ -118,15 +187,14 @@ const PreSponsorshipSec = () => {
                     </div>
                 </div>
 
-                {/* 4 Sponsorship Slabs */}
                 <div className="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
-                    <CurvedStepArrow className="hidden xl:block w-14 h-8 text-primary-dark absolute -top-6 left-[23%] z-10 pointer-events-none" />
-                    <CurvedStepArrow className="hidden xl:block w-14 h-8 text-primary-dark absolute -top-6 left-[48%] z-10 pointer-events-none" />
-                    <CurvedStepArrow className="hidden xl:block w-14 h-8 text-primary-dark absolute -top-6 left-[73%] z-10 pointer-events-none" />
+                    <CurvedStepArrow className="sponsor-arrow hidden xl:block w-14 h-8 text-primary-dark absolute -top-6 left-[23%] z-10 pointer-events-none" />
+                    <CurvedStepArrow className="sponsor-arrow hidden xl:block w-14 h-8 text-primary-dark absolute -top-6 left-[48%] z-10 pointer-events-none" />
+                    <CurvedStepArrow className="sponsor-arrow hidden xl:block w-14 h-8 text-primary-dark absolute -top-6 left-[73%] z-10 pointer-events-none" />
                     {SLABS.map((slab) => (
                         <div
                             key={slab.name}
-                            className={`relative rounded-3xl border-2 border-primary-dark p-6 flex flex-col justify-between transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 ${slab.card}`}
+                            className={`sponsor-slab relative rounded-3xl border-2 border-primary-dark p-6 flex flex-col justify-between transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 ${slab.card}`}
                         >
                             <div>
                                 <div className="flex items-start justify-between gap-2">

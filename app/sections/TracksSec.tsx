@@ -1,124 +1,184 @@
-const tracks = [
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+const TRACKS = [
     {
-        number: "01",
-        name: "Ai/ML",
-        description: "Make machines smarter. Turn data, models, and bold ideas into something people can use.",
-        tag: "Teach it something new",
-        style: "bg-primary text-primary-light",
-        mark: "✳",
+        name: "AI / ML",
+        image: "/assets/tracks/1_aiml.webp",
     },
     {
-        number: "02",
-        name: "Blockchain/Web3",
-        description: "Build what comes next with decentralized apps, digital ownership, and trustless tools.",
-        tag: "Build beyond the usual",
-        style: "bg-secondary text-primary-dark",
-        mark: "⛓",
+        name: "IOT",
+        image: "/assets/tracks/2_iot.webp",
     },
     {
-        number: "03",
         name: "Cybersecurity",
-        description: "Think like a defender. Create the tools and systems that make our digital world safer.",
-        tag: "Make the internet safer",
-        style: "bg-primary-light text-primary-dark",
-        mark: "⌑",
+        image: "/assets/tracks/3_cybersecurity.webp",
     },
     {
-        number: "04",
-        name: "Game dev",
-        description: "Dream up a world, design the rules, and make something people can't stop playing.",
-        tag: "Play is the point",
-        style: "bg-primary text-primary-light",
-        mark: "✦",
+        name: "Game Dev",
+        image: "/assets/tracks/4_gamedev.webp",
     },
     {
-        number: "05",
-        name: "open innovation",
-        description: "No box to think inside. Pick a problem you care about and build your own kind of solution.",
-        tag: "Your idea. Your rules.",
-        style: "bg-primary-light text-primary-dark",
-        mark: "↗",
+        name: "Open Innovation",
+        image: "/assets/tracks/5_openinno.webp",
     },
 ];
 
 const TracksSec = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const [active, setActive] = useState(0);
+    const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+    const firstRun = useRef(true);
+
+    useLayoutEffect(() => {
+        if (!sectionRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                defaults: { ease: "power4.out" },
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 85%",
+                    once: true,
+                },
+            });
+
+            tl.fromTo(
+                ".tracks-intro",
+                { autoAlpha: 0, y: 30 },
+                { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.8, clearProps: "transform" }
+            )
+                .fromTo(
+                    ".track-card",
+                    { autoAlpha: 0, y: 50 },
+                    { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.8, clearProps: "transform" },
+                    "-=0.4"
+                );
+        }, sectionRef);
+
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => ctx.revert();
+    }, []);
+
+    useEffect(() => {
+        const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
+
+        const apply = (duration: number) => {
+            const mobile = isMobile();
+
+            cardRefs.current.forEach((el, i) => {
+                if (!el) return;
+                const isActive = i === active;
+
+                if (mobile) {
+                    gsap.to(el, {
+                        height: isActive ? 340 : 84,
+                        flexGrow: 0,
+                        duration,
+                        ease: "power3.inOut",
+                        overwrite: "auto",
+                    });
+                } else {
+                    gsap.to(el, {
+                        flexGrow: isActive ? 4 : 1,
+                        height: "auto",
+                        duration,
+                        ease: "power3.inOut",
+                        overwrite: "auto",
+                    });
+                }
+            });
+        };
+
+        apply(firstRun.current ? 0 : 0.7);
+        firstRun.current = false;
+
+        const onResize = () => apply(0);
+        window.addEventListener("resize", onResize);
+        return () => window.removeEventListener("resize", onResize);
+    }, [active]);
+
     return (
         <section
+            ref={sectionRef}
             id="tracks"
-            aria-labelledby="tracks-heading"
-            className="relative overflow-hidden bg-primary-dark px-5 py-20 text-primary-light sm:px-8 sm:py-28"
+            className="bg-primary-light text-primary-dark border-t-2 border-primary-dark py-20 md:py-28 px-5 sm:px-8 lg:px-14"
         >
-            <div className="mx-auto max-w-7xl">
-                <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-                    <span className="inline-flex -rotate-2 items-center rounded-md border border-primary-light/30 bg-primary px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-primary-light shadow-[3px_3px_0_#FFB458]">
-                        The idea playground
-                    </span>
-                    <span className="rounded-md border border-primary-dark bg-secondary px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-primary-dark">
-                        05 tracks · 01 big weekend
-                    </span>
-                </div>
-
-                <div className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-                    <h2
-                        id="tracks-heading"
-                        className="max-w-3xl text-5xl font-black leading-[0.98] tracking-[-0.06em] sm:text-7xl"
-                    >
-                        Pick a Track.
-                        <br />
-                        <span className="bg-secondary px-2 text-primary-dark">Make a dent.</span>
+            <div className="relative max-w-6xl mx-auto">
+                <span className="tracks-intro inline-block rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
+                    TRACKS
+                </span>
+                <div className="max-w-6xl mx-auto mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <h2 className="tracks-intro text-3xl sm:text-5xl font-bold tracking-tight text-primary-dark leading-[1.08] max-w-2xl">
+                        Choose your Track. Pick your problem.
                     </h2>
-                    <p className="max-w-md text-sm font-medium leading-6 text-primary-light/75 sm:text-base">
-                        Big idea, tiny prototype, or a team-ready solution — there&apos;s room to build it your way.
-                        Find your lane and get making.
+                    <p className="tracks-intro max-w-sm font-sans text-sm sm:text-base text-primary-dark/75 leading-relaxed">
+                        Solve under a specific domain or go wild with Open Innovation. No restrictions on tech stack.
                     </p>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-5">
-                    {tracks.map((track) => (
-                        <article
-                            key={track.number}
-                            tabIndex={0}
-                            className={`group relative flex h-72 w-full max-w-md flex-[1_1_18rem] flex-col overflow-hidden rounded-xl border-2 border-primary-light/20 p-6 shadow-[5px_5px_0_#3B146B] transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary ${track.style}`}
-                        >
-                            <span
-                                aria-hidden="true"
-                                className="absolute -right-2 -top-10 text-[10rem] font-black leading-none opacity-[0.1] transition-transform duration-300 group-hover:rotate-12 group-focus:rotate-12"
+                <div className="flex flex-col gap-4 md:flex-row md:h-130">
+                    {TRACKS.map((track, i) => {
+                        const isActive = i === active;
+
+                        return (
+                            <button
+                                key={track.name}
+                                ref={(el) => {
+                                    cardRefs.current[i] = el;
+                                }}
+                                type="button"
+                                onMouseEnter={() => setActive(i)}
+                                onFocus={() => setActive(i)}
+                                onClick={() => setActive(i)}
+                                aria-expanded={isActive}
+                                className="track-card group relative min-w-0 overflow-hidden rounded-3xl border-2 border-primary-light bg-primary-light text-left shadow-[6px_6px_0px_#0F0B14] p-5 md:p-6 cursor-pointer"
                             >
-                                {track.number}
-                            </span>
+                                <img
+                                    src={track.image}
+                                    alt=""
+                                    aria-hidden="true"
+                                    draggable={false}
+                                    className={`absolute inset-0 h-full w-full object-cover transition-[filter] duration-700 ease-out ${isActive ? "grayscale-0" : "grayscale"
+                                        }`}
+                                />
 
-                            <div className="relative flex items-start justify-between">
-                                <span className="rounded border border-current/40 px-2 py-1 text-xs font-bold">
-                                    TRACK {track.number}
-                                </span>
-                                <span aria-hidden="true" className="text-4xl font-black leading-none">
-                                    {track.mark}
-                                </span>
-                            </div>
+                                <div
+                                    className={`absolute inset-0 bg-linear-to-t from-primary-dark via-primary-dark/40 to-primary-dark/10 transition-opacity duration-700 ${isActive ? "opacity-70" : "opacity-95"
+                                        }`}
+                                />
 
-                            <div className="relative flex flex-1 flex-col items-center justify-center text-center transition-all duration-300 group-hover:justify-end group-hover:text-left group-focus:justify-end group-focus:text-left max-md:justify-end max-md:text-left">
-                                <h3 className="max-w-lg text-3xl font-black leading-[0.95] tracking-[-0.05em] transition-all duration-300 group-hover:mb-auto group-hover:self-start group-focus:mb-auto group-focus:self-start sm:text-4xl">
+                                <span
+                                    className={`pointer-events-none absolute left-1/2 top-1/2 hidden md:block -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-xl font-black uppercase tracking-tight text-primary-light [writing-mode:vertical-rl] rotate-180 transition-opacity duration-500 ${isActive ? "opacity-0" : "opacity-100"
+                                        }`}
+                                >
                                     {track.name}
-                                </h3>
-                                <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-300 group-hover:mt-4 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus:mt-4 group-focus:grid-rows-[1fr] group-focus:opacity-100 max-md:mt-4 max-md:grid-rows-[1fr] max-md:opacity-100">
-                                    <div className="overflow-hidden">
-                                        <p className="max-w-lg text-sm font-medium leading-6 opacity-85">
-                                            {track.description}
-                                        </p>
-                                        <span className="mt-4 inline-flex -rotate-1 rounded-md border border-primary-dark/30 bg-primary-dark px-3 py-1.5 text-xs font-bold text-primary-light shadow-[2px_2px_0_#FFB458]">
-                                            {track.tag}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </article>
-                    ))}
-                </div>
+                                </span>
 
-                <div className="mt-10 flex items-center justify-center gap-3 text-center text-xs font-bold uppercase tracking-[0.12em] text-primary-light/75 sm:text-sm">
-                    <span aria-hidden="true" className="text-xl">✳</span>
-                    <p>One team. Any background. Just build something meaningful.</p>
-                    <span aria-hidden="true" className="text-xl">✳</span>
+                                <span
+                                    className={`pointer-events-none absolute top-5 left-5 right-5 md:hidden text-lg font-black uppercase tracking-tight text-primary-light transition-opacity duration-500 ${isActive ? "opacity-0" : "opacity-100"
+                                        }`}
+                                >
+                                    {track.name}
+                                </span>
+
+                                <div
+                                    className={`absolute top-12 left-5 right-5 md:top-14 md:left-7 md:right-7 flex gap-2 items-center text-primary-light transition-all duration-500 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+                                        }`}
+                                >
+                                    <span className="text-4xl sm:text-4xl font-black text-secondary">|</span>
+                                    <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-none">
+                                        {track.name}
+                                    </h3>
+                                </div>
+                            </button>
+                        );
+                    })}
                 </div>
             </div>
         </section>

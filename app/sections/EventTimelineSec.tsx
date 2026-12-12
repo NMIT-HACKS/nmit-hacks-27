@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import * as THREE from "three"
+import * as THREE from "three";
+
+if (typeof window !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+}
 
 const scheduleData = [
     {
@@ -57,135 +61,120 @@ const Timeline2D = () => {
     const mobileProgressRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        gsap.registerPlugin(ScrollTrigger);
+        const container = containerRef.current;
+        const progressPath = progressPathRef.current;
+        const path = pathRef.current;
+        if (!container || !progressPath || !path) return;
 
-        if (!pathRef.current || !progressPathRef.current || !containerRef.current) return;
+        const mm = gsap.matchMedia();
 
-        const pathLength = pathRef.current.getTotalLength();
+        // Desktop: snake line + nodes
+        mm.add("(min-width: 768px)", () => {
+            const pathLength = path.getTotalLength();
 
-        gsap.set(progressPathRef.current, {
-            strokeDasharray: pathLength,
-            strokeDashoffset: pathLength,
-        });
+            gsap.set(progressPath, {
+                strokeDasharray: pathLength,
+                strokeDashoffset: pathLength,
+            });
 
-        const stList: Array<ScrollTrigger | undefined> = [];
-
-        const desktopStartVp = 75;
-        const desktopEndVp = 85;
-        const desktopScrollRange = 80;
-
-        const stDesktopLine = ScrollTrigger.create({
-            trigger: containerRef.current,
-            start: `top ${desktopStartVp}%`,
-            end: `top+=${desktopScrollRange}% ${desktopEndVp}%`,
-            scrub: 1.5,
-            animation: gsap.to(progressPathRef.current, {
+            gsap.to(progressPath, {
                 strokeDashoffset: 0,
                 ease: "none",
-            }),
-        });
-        stList.push(stDesktopLine);
+                scrollTrigger: {
+                    trigger: container,
+                    start: "top 75%",
+                    end: "bottom 85%",
+                    scrub: 1.5,
+                    invalidateOnRefresh: true,
+                },
+            });
 
-        const desktopNodes = gsap.utils.toArray<HTMLElement>(
-            ".desktop-view .checkpoint-node",
-            containerRef.current
-        );
-        const totalDesktop = desktopNodes.length;
-
-        desktopNodes.forEach((node, index) => {
-            const progress = index / Math.max(1, totalDesktop - 1);
-            const accent = node.dataset.color || "#3B146B";
-            const vpTrigger = desktopStartVp + progress * (desktopEndVp - desktopStartVp);
-
-            const nodeAnim = gsap.fromTo(
-                node,
-                { scale: 0.8, opacity: 0.45, backgroundColor: "#F7F4EE" },
-                {
-                    scale: 1.25,
-                    opacity: 1,
-                    backgroundColor: accent,
-                    duration: 0.4,
-                    scrollTrigger: {
-                        trigger: containerRef.current,
-                        start: `top+=${progress * desktopScrollRange}% ${vpTrigger}%`,
-                        toggleActions: "play none none reverse",
-                    },
-                }
+            const nodes = gsap.utils.toArray<HTMLElement>(
+                ".desktop-view .checkpoint-node",
+                container
             );
-            stList.push(nodeAnim.scrollTrigger);
 
-            const card = node.closest(".checkpoint-wrapper")?.querySelector(".event-card");
-            if (card) {
-                const cardAnim = gsap.fromTo(
-                    card,
-                    { y: card.classList.contains("card-above") ? 15 : -15, opacity: 0 },
+            nodes.forEach((node) => {
+                const accent = node.dataset.color || "#3B146B";
+                const card = node.closest(".checkpoint-wrapper")?.querySelector(".event-card");
+
+                gsap.fromTo(
+                    node,
+                    { yPercent: -50, scale: 0.8, opacity: 0.45, backgroundColor: "#F7F4EE" },
                     {
-                        y: 0,
+                        yPercent: -50,
+                        scale: 1.25,
                         opacity: 1,
-                        duration: 0.5,
-                        ease: "expo.out",
+                        backgroundColor: accent,
+                        duration: 0.4,
                         scrollTrigger: {
-                            trigger: containerRef.current,
-                            start: `top+=${progress * desktopScrollRange}% ${vpTrigger}%`,
+                            trigger: node,
+                            start: "top 80%",
                             toggleActions: "play none none reverse",
                         },
                     }
                 );
-                stList.push(cardAnim.scrollTrigger);
-            }
+
+                if (card) {
+                    gsap.fromTo(
+                        card,
+                        { y: card.classList.contains("card-above") ? 15 : -15, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.5,
+                            ease: "expo.out",
+                            scrollTrigger: {
+                                trigger: node,
+                                start: "top 80%",
+                                toggleActions: "play none none reverse",
+                            },
+                        }
+                    );
+                }
+            });
         });
 
-        if (mobileProgressRef.current) {
-            const mobileView = containerRef.current.querySelector(".mobile-view");
-            if (mobileView) {
-                const stMobileLine = ScrollTrigger.create({
-                    trigger: mobileView,
-                    start: "top 75%",
-                    end: "bottom 75%",
-                    scrub: 1.5,
-                    animation: gsap.fromTo(
-                        mobileProgressRef.current,
-                        { scaleY: 0 },
-                        { scaleY: 1, ease: "none" }
-                    ),
-                });
-                stList.push(stMobileLine);
-            }
-        }
+        // Mobile: vertical line + nodes
+        mm.add("(max-width: 767px)", () => {
+            const mobileView = container.querySelector<HTMLElement>(".mobile-view");
+            const mobileProgress = mobileProgressRef.current;
 
-        const mobileNodes = gsap.utils.toArray<HTMLElement>(
-            ".mobile-view .checkpoint-node",
-            containerRef.current
-        );
-        mobileNodes.forEach((node) => {
-            const accent = node.dataset.color || "#3B146B";
-            const nodeAnim = gsap.fromTo(
-                node,
-                { scale: 0.8, opacity: 0.45, backgroundColor: "#F7F4EE" },
-                {
-                    scale: 1.25,
-                    opacity: 1,
-                    backgroundColor: accent,
-                    duration: 0.4,
-                    scrollTrigger: {
-                        trigger: node,
-                        start: "top 75%",
-                        toggleActions: "play none none reverse",
-                    },
-                }
-            );
-            stList.push(nodeAnim.scrollTrigger);
-
-            const card = node.closest(".checkpoint-wrapper")?.querySelector(".event-card");
-            if (card) {
-                const cardAnim = gsap.fromTo(
-                    card,
-                    { y: 15, opacity: 0 },
+            if (mobileView && mobileProgress) {
+                gsap.fromTo(
+                    mobileProgress,
+                    { scaleY: 0 },
                     {
-                        y: 0,
+                        scaleY: 1,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: mobileView,
+                            start: "top 75%",
+                            end: "bottom 75%",
+                            scrub: 1.5,
+                            invalidateOnRefresh: true,
+                        },
+                    }
+                );
+            }
+
+            const nodes = gsap.utils.toArray<HTMLElement>(
+                ".mobile-view .checkpoint-node",
+                container
+            );
+
+            nodes.forEach((node) => {
+                const accent = node.dataset.color || "#3B146B";
+                const card = node.closest(".checkpoint-wrapper")?.querySelector(".event-card");
+
+                gsap.fromTo(
+                    node,
+                    { scale: 0.8, opacity: 0.45, backgroundColor: "#F7F4EE" },
+                    {
+                        scale: 1.25,
                         opacity: 1,
-                        duration: 0.5,
-                        ease: "expo.out",
+                        backgroundColor: accent,
+                        duration: 0.4,
                         scrollTrigger: {
                             trigger: node,
                             start: "top 75%",
@@ -193,13 +182,30 @@ const Timeline2D = () => {
                         },
                     }
                 );
-                stList.push(cardAnim.scrollTrigger);
-            }
+
+                if (card) {
+                    gsap.fromTo(
+                        card,
+                        { y: 15, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.5,
+                            ease: "expo.out",
+                            scrollTrigger: {
+                                trigger: node,
+                                start: "top 75%",
+                                toggleActions: "play none none reverse",
+                            },
+                        }
+                    );
+                }
+            });
         });
 
-        return () => {
-            stList.forEach((t) => t?.kill());
-        };
+        ScrollTrigger.refresh();
+
+        return () => mm.revert();
     }, []);
 
     return (
@@ -257,16 +263,11 @@ const Timeline2D = () => {
                                             const isAbove = iIdx % 2 !== 0;
                                             return (
                                                 <div
-                                                    key={item.title}
+                                                    key={`${day.day}-${item.time}-${item.title}`}
                                                     className="checkpoint-wrapper relative flex items-center justify-center"
                                                 >
                                                     <div
-                                                        className="checkpoint-node w-4 h-4 rounded-full border-2 border-primary-dark bg-white z-20 cursor-pointer transition-all duration-300"
-                                                        style={{
-                                                            position: "absolute",
-                                                            top: "50%",
-                                                            transform: "translateY(-50%)",
-                                                        }}
+                                                        className="checkpoint-node absolute top-1/2 w-4 h-4 rounded-full border-2 border-primary-dark bg-white z-20 cursor-pointer"
                                                         data-color={day.accent}
                                                     />
                                                     <div
@@ -311,7 +312,10 @@ const Timeline2D = () => {
                             </div>
                             <div className="space-y-6 pl-12">
                                 {day.items.map((item) => (
-                                    <div key={item.title} className="checkpoint-wrapper relative">
+                                    <div
+                                        key={`${day.day}-${item.time}-${item.title}`}
+                                        className="checkpoint-wrapper relative"
+                                    >
                                         <div
                                             className="absolute -left-7.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-primary-dark checkpoint-node"
                                             data-color={day.accent}
@@ -339,9 +343,48 @@ const Timeline3D = () => {
     const containerRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
-    useEffect(() => {
+    // Entrance animation for the 3D stage (runs before paint)
+    useLayoutEffect(() => {
+        if (!containerRef.current) return;
         gsap.registerPlugin(ScrollTrigger);
 
+        const ctx = gsap.context(() => {
+            const trigger = {
+                trigger: containerRef.current,
+                start: "top 85%",
+                once: true,
+            };
+
+            gsap.fromTo(
+                ".timeline3d-stage",
+                { autoAlpha: 0, y: 40, scale: 0.97 },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.9,
+                    ease: "power4.out",
+                    clearProps: "transform",
+                    scrollTrigger: trigger,
+                }
+            );
+
+            gsap.fromTo(
+                ".timeline3d-fade",
+                { autoAlpha: 0 },
+                {
+                    autoAlpha: 1,
+                    duration: 0.8,
+                    delay: 0.3,
+                    scrollTrigger: trigger,
+                }
+            );
+        }, containerRef);
+
+        return () => ctx.revert();
+    }, []);
+
+    useEffect(() => {
         if (!canvasRef.current || !containerRef.current) return;
 
         let isDisposed = false;
@@ -827,10 +870,13 @@ const Timeline3D = () => {
                 start: "top top",
                 end: "bottom bottom",
                 scrub: true,
+                invalidateOnRefresh: true,
                 onUpdate: (self) => {
                     targetZ = self.progress * (finishZ - 40);
                 },
             });
+
+            ScrollTrigger.refresh();
 
             clock = new THREE.Clock();
             let lastScrollProgress = 0;
@@ -941,10 +987,10 @@ const Timeline3D = () => {
 
     return (
         <div ref={containerRef} className="relative w-full h-[800vh] bg-primary-dark mt-8">
-            <div className="sticky top-0 w-full h-screen overflow-hidden border-y-2 border-primary-dark">
+            <div className="timeline3d-stage sticky top-0 w-full h-screen overflow-hidden border-y-2 border-primary-dark">
                 <canvas ref={canvasRef} className="w-full h-full block" />
-                <div className="absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-[#0F0B14] to-transparent pointer-events-none" />
-                <div className="absolute top-0 left-0 w-full h-32 bg-linear-to-b from-[#0F0B14] to-transparent pointer-events-none" />
+                <div className="timeline3d-fade absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-[#0F0B14] to-transparent pointer-events-none" />
+                <div className="timeline3d-fade absolute top-0 left-0 w-full h-32 bg-linear-to-b from-[#0F0B14] to-transparent pointer-events-none" />
             </div>
         </div>
     );
@@ -954,7 +1000,7 @@ const EventTimelineSec = () => {
     const [mode, setMode] = useState<"2D" | "3D">("2D");
 
     return (
-        <section id="timeline" className="relative w-full bg-primary-light text-primary-dark pt-10 md:pt-18 overflow-x-clip">
+        <section id="timeline" className="relative w-full bg-primary-light border-t-2 border-primary-dark text-primary-dark pt-10 md:pt-18 overflow-x-clip">
             <div className="relative z-20 max-w-6xl mx-auto px-5 sm:px-8 text-center mb-8">
                 <span className="inline-block -rotate-2 rounded-full border-2 border-primary-dark bg-secondary px-3.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
                     3 DAYS • 48H SPRINT

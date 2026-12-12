@@ -50,12 +50,6 @@ const defaultStyles = {
     light: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
 };
 
-// A tile-less, dependency-free style with a transparent background. Use it for
-// data visualizations (choropleths, world arcs, dot maps) where you draw your
-// own layers and don't need a street basemap. The easiest way to opt in is the
-// `blank` prop:
-//   <Map blank>...</Map>
-// The transparent background lets the themed container show through.
 const blankMapStyle: MapLibreGL.StyleSpecification = {
     version: 8,
     sources: {},
@@ -68,8 +62,6 @@ const blankMapStyle: MapLibreGL.StyleSpecification = {
     ],
 };
 
-// On a globe the background only covers the sphere, so a neutral tint gives it
-// a visible edge in both themes.
 const blankGlobeStyle: MapLibreGL.StyleSpecification = {
     ...blankMapStyle,
     projection: { type: "globe" },
@@ -82,10 +74,8 @@ const blankGlobeStyle: MapLibreGL.StyleSpecification = {
     ],
 };
 
-// Prevent equivalent inline style objects from triggering a full map style reload.
 function useStableValue<T>(value: T): T {
     const key = useMemo(() => JSON.stringify(value) ?? "", [value]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     return useMemo(() => value, [key]);
 }
 
@@ -113,8 +103,6 @@ function mergeHoverPaint<T extends Record<string, unknown>>(
 
 type Theme = "light" | "dark";
 
-// Check the document for an explicit theme (works with next-themes, etc.).
-// Covers both `attribute="class"` (the default) and `attribute="data-theme"`.
 function getDocumentTheme(): Theme | null {
     if (typeof document === "undefined") return null;
     const root = document.documentElement;
@@ -125,7 +113,6 @@ function getDocumentTheme(): Theme | null {
     return null;
 }
 
-// Get system preference
 function getSystemTheme(): Theme {
     if (typeof window === "undefined") return "light";
     return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -141,8 +128,6 @@ function useResolvedTheme(themeProp?: "light" | "dark"): Theme {
     useEffect(() => {
         if (themeProp) return; // Skip detection if theme is provided via prop
 
-        // Watch for document theme changes (e.g., next-themes toggling the class
-        // or the data-theme attribute).
         const observer = new MutationObserver(() => {
             const docTheme = getDocumentTheme();
             if (docTheme) {
@@ -154,10 +139,8 @@ function useResolvedTheme(themeProp?: "light" | "dark"): Theme {
             attributeFilter: ["class", "data-theme"],
         });
 
-        // Also watch for system preference changes
         const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
         const handleSystemChange = (e: MediaQueryListEvent) => {
-            // Only use system preference if no document class is set
             if (!getDocumentTheme()) {
                 setDetectedTheme(e.matches ? "dark" : "light");
             }
@@ -198,15 +181,10 @@ function useMapLib() {
     return mapLib;
 }
 
-/** Map viewport state */
 type MapViewport = {
-    /** Center coordinates [longitude, latitude] */
     center: [number, number];
-    /** Zoom level */
     zoom: number;
-    /** Bearing (rotation) in degrees */
     bearing: number;
-    /** Pitch (tilt) in degrees */
     pitch: number;
 };
 
@@ -216,40 +194,16 @@ type MapRef = MapLibreGL.Map;
 
 type MapProps = {
     children?: ReactNode;
-    /** Additional CSS classes for the map container */
     className?: string;
-    /**
-     * Theme for the map. If not provided, automatically detects system preference.
-     * Pass your theme value here.
-     */
     theme?: Theme;
-    /** Custom map styles for light and dark themes. Overrides the default Carto styles. */
     styles?: {
         light?: MapStyleOption;
         dark?: MapStyleOption;
     };
-    /**
-     * Use a transparent, tile-less basemap instead of the default Carto street
-     * basemap — a blank canvas. Used alone it renders nothing; add your own
-     * layers on top (`<MapGeoJSON>`, `<MapArc>`, markers, etc.). Ideal for data
-     * visualizations (choropleths, arcs, dot maps). Globes get a tinted sphere.
-     * Ignored when an explicit `styles` prop is provided.
-     */
     blank?: boolean;
-    /** Map projection type. Use `{ type: "globe" }` for 3D globe view. */
     projection?: MapLibreGL.ProjectionSpecification;
-    /**
-     * Controlled viewport. When provided with onViewportChange,
-     * the map becomes controlled and viewport is driven by this prop.
-     */
     viewport?: Partial<MapViewport>;
-    /**
-     * Callback fired continuously as the viewport changes (pan, zoom, rotate, pitch).
-     * Can be used standalone to observe changes, or with `viewport` prop
-     * to enable controlled mode where the map viewport is driven by your state.
-     */
     onViewportChange?: (viewport: MapViewport) => void;
-    /** Show a loading indicator on the map */
     loading?: boolean;
 } & Omit<MapLibreGL.MapOptions, "container" | "style">;
 
@@ -310,8 +264,6 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
     const isGlobe = projection?.type === "globe";
 
     const mapStyles = useMemo(() => {
-        // Explicit styles win. Otherwise `blank` opts into the transparent
-        // tile-less basemap; with neither, fall back to the Carto defaults.
         if (stableStyles) {
             return {
                 dark: stableStyles.dark ?? defaultStyles.dark,
@@ -328,10 +280,8 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
     const initOptionsRef = useRef({ props, viewport, resolvedTheme, mapStyles });
     initOptionsRef.current = { props, viewport, resolvedTheme, mapStyles };
 
-    // Expose the map instance to the parent component
     useImperativeHandle(ref, () => mapInstance as MapLibreGL.Map, [mapInstance]);
 
-    // Initialize the map once maplibre-gl has loaded
     useEffect(() => {
         let cancelled = false;
         let map: MapLibreGL.Map | undefined;
@@ -340,14 +290,12 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
             .then((lib) => {
                 if (cancelled || !containerRef.current) return;
 
-                // Latest props, not the first render's
                 const { props, viewport, resolvedTheme, mapStyles } =
                     initOptionsRef.current;
                 const initialStyle =
                     resolvedTheme === "dark" ? mapStyles.dark : mapStyles.light;
                 currentStyleRef.current = initialStyle;
 
-                // Create the map (no painter means WebGL2 is unavailable)
                 const instance = new lib.Map({
                     container: containerRef.current,
                     style: initialStyle,
@@ -361,23 +309,19 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
                 if (!instance.painter) throw new lib.GPUInitializationError({}, null);
                 map = instance;
 
-                // Track load state
                 instance.on("load", () => setIsLoaded(true));
                 instance.on("style.load", () => {
                     styleSwapInFlightRef.current = false;
                     setIsStyleLoaded(true);
                 });
-                // Skip viewport changes triggered by internal updates
                 instance.on("move", () => {
                     if (internalUpdateRef.current) return;
                     onViewportChangeRef.current?.(getViewport(instance));
                 });
 
-                // set values for context
                 setMapLib(lib);
                 setMapInstance(instance);
             })
-            // Rethrow during render so an error boundary catches it
             .catch((error) => {
                 if (cancelled) return;
                 setMapInstance(() => {
@@ -395,7 +339,6 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
         };
     }, []);
 
-    // Sync controlled viewport to map
     useEffect(() => {
         if (!mapInstance || !isControlled || !viewport) return;
         if (mapInstance.isMoving()) return;
@@ -423,8 +366,6 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
         internalUpdateRef.current = false;
     }, [mapInstance, isControlled, viewport]);
 
-    // Handle style change: close the gate (so layer children tear down and
-    // re-add on the incoming style) - the swap itself is staged to the effect below.
     useEffect(() => {
         if (!mapInstance || !resolvedTheme) return;
 
@@ -443,12 +384,9 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
 
         setPendingStyle(null);
         styleSwapInFlightRef.current = true;
-        // Full reload (no diff) so `style.load` fires deterministically. A
-        // successful diff would never fire it, leaving isStyleLoaded stuck false.
         mapInstance.setStyle(pendingStyle, { diff: false });
     }, [mapInstance, pendingStyle]);
 
-    // Sync projection when the prop changes after mount.
     useEffect(() => {
         if (!mapInstance || !isStyleLoaded || !projection) return;
         if (styleSwapInFlightRef.current) return;

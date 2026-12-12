@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
     Map,
     MapMarker,
@@ -139,23 +141,69 @@ const VIEWS: { id: View; label: string }[] = [
 const GOOGLE_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=13.129033,77.587748";
 
 const MapSec = () => {
+    const sectionRef = useRef<HTMLElement>(null);
     const [view, setView] = useState<View>("light");
+
+    // Entrance animation for header, switcher and map frame (runs before paint)
+    // Entrance animation for header, switcher and map frame (runs before paint)
+    useLayoutEffect(() => {
+        const section = sectionRef.current;
+        if (!section) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                defaults: { ease: "power4.out" },
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 85%",
+                    once: true,
+                },
+            });
+
+            // 1. Header text and the Google Maps button together
+            tl.fromTo(
+                ".map-intro",
+                { autoAlpha: 0, y: 30 },
+                { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.6, clearProps: "transform" }
+            )
+                // 2. Map frame rises in
+                .fromTo(
+                    ".map-frame",
+                    { autoAlpha: 0, y: 40 },
+                    { autoAlpha: 1, y: 0, duration: 0.7, clearProps: "transform" },
+                    "-=0.3"
+                )
+                // 3. View switcher buttons pop in
+                .fromTo(
+                    ".map-switch",
+                    { autoAlpha: 0, y: -12 },
+                    { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.4, clearProps: "transform" },
+                    "-=0.4"
+                );
+        }, section);
+
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => ctx.revert();
+    }, []);
 
     return (
         <section
+            ref={sectionRef}
             id="map"
             className="relative min-h-screen flex flex-col bg-primary-light text-primary-dark border-t-2 border-primary-dark py-14 md:py-16 px-5 sm:px-8 lg:px-14 overflow-x-clip"
         >
             <div className="max-w-6xl w-full mx-auto flex-1 flex flex-col">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                     <div>
-                        <span className="inline-block -rotate-2 rounded-full border-2 border-primary-dark bg-secondary px-3.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-3 shadow-[2px_2px_0px_#0F0B14]">
+                        <span className="map-intro inline-block -rotate-2 rounded-full border-2 border-primary-dark bg-secondary px-3.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-3 shadow-[2px_2px_0px_#0F0B14]">
                             VENUE • NMIT BENGALURU
                         </span>
-                        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
+                        <h2 className="map-intro text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
                             Find your way around.
                         </h2>
-                        <p className="mt-2 font-sans text-sm sm:text-base text-primary-dark/75 max-w-lg leading-relaxed">
+                        <p className="map-intro mt-2 font-sans text-sm sm:text-base text-primary-dark/75 max-w-lg leading-relaxed">
                             Nitte Meenakshi Institute of Technology, Bengaluru — <br />Explore the campus through maps.
                         </p>
                     </div>
@@ -164,7 +212,7 @@ const MapSec = () => {
                         href={GOOGLE_MAPS_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="shrink-0 w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#0F0B14] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0F0B14] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none"
+                        className="map-intro shrink-0 w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#0F0B14] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0F0B14] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none"
                     >
                         <span>Open Google Maps</span>
                         <span>↗</span>
@@ -173,7 +221,7 @@ const MapSec = () => {
 
                 <div
                     data-lenis-prevent
-                    className="relative flex-1 flex flex-col rounded-3xl border-2 border-primary-dark bg-white shadow-[8px_8px_0px_#0F0B14] overflow-hidden"
+                    className="map-frame relative flex-1 flex flex-col rounded-3xl border-2 border-primary-dark bg-white shadow-[8px_8px_0px_#0F0B14] overflow-hidden"
                 >
                     <div className="absolute top-3 left-3 z-10 flex gap-2">
                         {VIEWS.map((v) => (
@@ -181,7 +229,7 @@ const MapSec = () => {
                                 key={v.id}
                                 type="button"
                                 onClick={() => setView(v.id)}
-                                className={`rounded-full border-2 border-primary-dark px-3.5 py-1 text-xs font-bold uppercase transition-all duration-150 cursor-pointer ${view === v.id
+                                className={`map-switch rounded-full border-2 border-primary-dark px-3.5 py-1 text-xs font-bold uppercase transition-all duration-150 cursor-pointer ${view === v.id
                                     ? "bg-secondary text-primary-dark shadow-[2px_2px_0px_#0F0B14]"
                                     : "bg-primary-light text-primary-dark hover:bg-white"
                                     }`}
