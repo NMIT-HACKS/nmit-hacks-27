@@ -44,9 +44,9 @@ export const metadata: Metadata = {
         canonical: "/",
     },
     icons: {
-        icon: [{ url: "/logo3.svg", type: "image/svg+xml" }],
-        shortcut: "/logo3.svg",
-        apple: "/logo3.svg",
+        icon: [{ url: "/logo3.svg?v=2", type: "image/svg+xml" }],
+        shortcut: "/logo3.svg?v=2",
+        apple: "/logo3.svg?v=2",
     },
     openGraph: {
         type: "website",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
         locale: "en_IN",
         images: [
             {
-                url: "/og-image.png",
+                url: "/logo3.svg",
                 width: 1200,
                 height: 630,
                 alt: "NMIT Hacks '27 hackathon at NMIT Bengaluru",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
         description: SITE_DESCRIPTION,
         site: "@NMIT_Hacks",
         creator: "@NMIT_Hacks",
-        images: ["/og-image.png"],
+        images: ["/logo3.svg"],
     },
     robots: {
         index: true,
