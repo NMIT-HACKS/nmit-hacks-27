@@ -56,8 +56,10 @@ const TeamSec = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const cardsGridRef = useRef<HTMLDivElement>(null);
     const hasAnimatedRef = useRef(false);
+    const isSwitchingRef = useRef(false);
     const [selectedTeam, setSelectedTeam] = useState<TeamDomain>("Tech Team");
     const members = TEAM_MEMBERS[selectedTeam].slice(0, 5);
+    const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({ });
 
     useLayoutEffect(() => {
         if (!sectionRef.current) return;
@@ -96,16 +98,23 @@ const TeamSec = () => {
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 cards,
-                { autoAlpha: 0, y: hasAnimatedRef.current ? 18 : 28, scale: 0.97 },
+                {
+                    autoAlpha: 0,
+                    y: hasAnimatedRef.current ? 20 : 28,
+                    scale: hasAnimatedRef.current ? 0.94 : 0.97,
+                },
                 {
                     autoAlpha: 1,
                     y: 0,
                     scale: 1,
-                    stagger: 0.06,
-                    duration: 0.48,
+                    stagger: 0.07,
+                    duration: 0.55,
                     ease: "power3.out",
                     clearProps: "transform",
                     overwrite: "auto",
+                    onComplete: () => {
+                        isSwitchingRef.current = false;
+                    },
                 }
             );
         }, cardsGridRef);
@@ -113,6 +122,27 @@ const TeamSec = () => {
         hasAnimatedRef.current = true;
         return () => ctx.revert();
     }, [selectedTeam]);
+
+    const handleTeamChange = (team: TeamDomain) => {
+        if (team === selectedTeam || isSwitchingRef.current) return;
+
+        const cards = cardsGridRef.current?.querySelectorAll<HTMLElement>(".team-card");
+
+        if (cards && cards.length > 0) {
+            isSwitchingRef.current = true;
+            gsap.to(cards, {
+                autoAlpha: 0,
+                y: -14,
+                scale: 0.95,
+                stagger: 0.04,
+                duration: 0.3,
+                ease: "power2.in",
+                onComplete: () => setSelectedTeam(team),
+            });
+        } else {
+            setSelectedTeam(team);
+        }
+    };
 
     return (
         <section
@@ -159,10 +189,10 @@ const TeamSec = () => {
                             <button
                                 key={team}
                                 type="button"
-                                onClick={() => setSelectedTeam(team)}
-                                className={`team-tab-btn rounded-full border-2 border-primary-dark px-4 py-2 text-xs font-bold uppercase tracking-wider transition-[background-color,color,box-shadow,transform] duration-200 ease-out cursor-pointer ${isSelected
+                                onClick={() => handleTeamChange(team)}
+                                className={`team-tab-btn rounded-full border-2 border-primary-dark px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 ease-out cursor-pointer ${isSelected
                                     ? "bg-secondary text-primary-dark shadow-[3px_3px_0px_#0F0B14] -translate-y-0.5"
-                                    : "bg-primary-dark text-primary-light hover:bg-white hover:text-primary-dark"
+                                    : "bg-primary-dark text-primary-light hover:bg-white hover:text-primary-dark hover:-translate-y-0.5"
                                     }`}
                             >
                                 {team}
@@ -175,7 +205,7 @@ const TeamSec = () => {
                     {members.map((member) => (
                         <div
                             key={member.name}
-                            className="team-card group relative w-full sm:w-64 h-100 shrink-0 overflow-hidden rounded-3xl border-2 border-primary-dark bg-primary-dark text-primary-light shadow-[6px_6px_0px_#0F0B14] transition-[transform,box-shadow] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[10px_10px_0px_#FFB458]"
+                            className="team-card group relative w-full sm:w-64 h-100 shrink-0 overflow-hidden rounded-3xl border-2 border-primary-dark bg-primary-dark text-primary-light shadow-[6px_6px_0px_#0F0B14] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[10px_10px_0px_#FFB458]"
                         >
                             <div className="absolute inset-0 overflow-hidden">
                                 {member.image ? (
@@ -185,9 +215,11 @@ const TeamSec = () => {
                                         alt={member.name}
                                         fill
                                         sizes="(max-width: 640px) 100vw, 256px"
-                                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                                        className={`object-cover transition-opacity duration-500 ease-out ${loadedImages[member.image] ? "opacity-100" : "opacity-0"
+                                            } group-hover:scale-105 transition-transform`}
+                                        onLoad={() => setLoadedImages((prev) => ({ ...prev, [member.image]: true }))}
                                     />
-                                ) : (
+                                    ) : (
                                     <div className="relative h-full w-full flex flex-col items-center justify-center gap-2 select-none">
                                         <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary-light/40">
                                             PHOTO
@@ -209,12 +241,12 @@ const TeamSec = () => {
                                 </p>
                             </div>
 
-                            <div className="absolute top-10 left-6 z-20 flex flex-col gap-2.5 -translate-y-3 opacity-0 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                            <div className="absolute top-10 left-6 z-20 flex flex-col gap-2.5 -translate-y-3 opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                                 <a
                                     href={`${member.linkedin}`}
                                     target="_blank"
                                     aria-label={`${member.name} LinkedIn`}
-                                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-primary-light bg-primary-dark text-primary-light shadow-[2px_2px_0px_#FFB458] transition-colors hover:bg-secondary hover:text-primary-dark"
+                                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-primary-light bg-primary-dark text-primary-light shadow-[2px_2px_0px_#FFB458] transition-colors duration-300 hover:bg-secondary hover:text-primary-dark"
                                 >
                                     <LinkedinIcon className="size-4" />
                                 </a>
@@ -222,7 +254,7 @@ const TeamSec = () => {
                                     href={`${member.instagram}`}
                                     target="_blank"
                                     aria-label={`${member.name} Instagram`}
-                                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-primary-light bg-primary-dark text-primary-light shadow-[2px_2px_0px_#FFB458] transition-colors hover:bg-secondary hover:text-primary-dark"
+                                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-primary-light bg-primary-dark text-primary-light shadow-[2px_2px_0px_#FFB458] transition-colors duration-300 hover:bg-secondary hover:text-primary-dark"
                                 >
                                     <InstagramIcon className="size-4" />
                                 </a>

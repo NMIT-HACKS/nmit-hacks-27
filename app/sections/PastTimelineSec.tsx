@@ -1,10 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import SparkleIcon from "../svgFiles/SparkleIcon";
 import ThemeImage from "../components/ThemeImage";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const EDITIONS = [
     {
@@ -35,108 +38,85 @@ const PastTimelineSec = () => {
     const timelineRef = useRef<HTMLDivElement>(null);
     const fillRef = useRef<HTMLDivElement>(null);
 
-    useLayoutEffect(() => {
+    useGSAP(() => {
         const section = sectionRef.current;
         const timeline = timelineRef.current;
         if (!section || !timeline) return;
-        gsap.registerPlugin(ScrollTrigger);
 
-        const ctx = gsap.context(() => {
-            gsap.fromTo(
-                ".past-intro",
-                { autoAlpha: 0, y: 30 },
-                {
-                    autoAlpha: 1,
-                    y: 0,
-                    stagger: 0.1,
-                    duration: 0.6,
-                    ease: "power4.out",
-                    clearProps: "transform",
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 85%",
-                        once: true,
-                    },
-                }
-            );
+        gsap.fromTo(
+            ".past-intro",
+            { autoAlpha: 0, y: 30 },
+            {
+                autoAlpha: 1,
+                y: 0,
+                stagger: 0.1,
+                duration: 0.6,
+                ease: "power4.out",
+                clearProps: "transform",
+                scrollTrigger: { trigger: section, start: "top 85%", once: true },
+            }
+        );
 
-            gsap.fromTo(
-                ".past-sparkle",
-                { autoAlpha: 0, scale: 0 },
-                {
-                    autoAlpha: 1,
-                    scale: 1,
-                    duration: 0.5,
-                    ease: "back.out(2)",
-                    clearProps: "transform",
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 85%",
-                        once: true,
-                    },
-                }
-            );
+        gsap.fromTo(
+            ".past-sparkle",
+            { autoAlpha: 0, scale: 0 },
+            {
+                autoAlpha: 1,
+                scale: 1,
+                duration: 0.5,
+                ease: "back.out(2)",
+                clearProps: "transform",
+                scrollTrigger: { trigger: section, start: "top 85%", once: true },
+            }
+        );
 
-            const items = gsap.utils.toArray<HTMLElement>(".past-item", timeline);
-            items.forEach((item, idx) => {
-                const isEven = idx % 2 === 0;
-                const textX = isEven ? -48 : 48;
-                const imageX = isEven ? 48 : -48;
+        const items = gsap.utils.toArray<HTMLElement>(".past-item", timeline);
+        items.forEach((item, idx) => {
+            const isEven = idx % 2 === 0;
+            const textX = isEven ? -48 : 48;
+            const imageX = isEven ? 48 : -48;
 
-                const tl = gsap.timeline({
-                    defaults: { ease: "power4.out" },
-                    scrollTrigger: {
-                        trigger: item,
-                        start: "top 80%",
-                        once: true,
-                    },
-                });
-
-                tl.fromTo(
-                    item.querySelector(".past-dot"),
-                    { autoAlpha: 0, scale: 0.5 },
-                    { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }
-                )
-                    .fromTo(
-                        item.querySelector(".past-text"),
-                        { autoAlpha: 0, x: textX },
-                        { autoAlpha: 1, x: 0, duration: 0.8, clearProps: "transform" },
-                        "-=0.3"
-                    )
-                    .fromTo(
-                        item.querySelector(".past-image"),
-                        { autoAlpha: 0, x: imageX, scale: 0.96 },
-                        {
-                            autoAlpha: 1,
-                            x: 0,
-                            scale: 1,
-                            duration: 0.8,
-                            clearProps: "transform",
-                        },
-                        "-=0.6"
-                    );
+            const tl = gsap.timeline({
+                defaults: { ease: "power4.out" },
+                scrollTrigger: { trigger: item, start: "top 80%", once: true },
             });
 
-            gsap.fromTo(
-                fillRef.current,
-                { scaleY: 0 },
-                {
-                    scaleY: 1,
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: timeline,
-                        start: "top 65%",
-                        end: "bottom 65%",
-                        scrub: true,
-                    },
-                }
-            );
-        }, section);
+            tl.fromTo(
+                item.querySelector(".past-dot"),
+                { autoAlpha: 0, scale: 0.5 },
+                { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }
+            )
+                .fromTo(
+                    item.querySelector(".past-text"),
+                    { autoAlpha: 0, x: textX },
+                    { autoAlpha: 1, x: 0, duration: 0.8, clearProps: "transform" },
+                    "-=0.3"
+                )
+                .fromTo(
+                    item.querySelector(".past-image"),
+                    { autoAlpha: 0, x: imageX, scale: 0.96 },
+                    { autoAlpha: 1, x: 0, scale: 1, duration: 0.8, clearProps: "transform" },
+                    "-=0.6"
+                );
+        });
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        gsap.fromTo(
+            fillRef.current,
+            { scaleY: 0 },
+            {
+                scaleY: 1,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: timeline,
+                    start: "top 65%",
+                    end: "bottom 65%",
+                    scrub: true,
+                },
+            }
+        );
 
-        return () => ctx.revert();
-    }, []);
+        ScrollTrigger.refresh();
+    }, { scope: sectionRef });
 
     return (
         <section
@@ -226,25 +206,27 @@ const PastTimelineSec = () => {
                                         className={`past-image ${isEven ? "md:pl-6" : "md:order-1 md:pr-6"
                                             }`}
                                     >
-                                        <div className="relative aspect-4/3 rounded-2xl overflow-hidden transform-gpu transition-transform duration-300 hover:-translate-y-1">
-                                            {item.image ? (
-                                                <ThemeImage
-                                                    src={item.image}
-                                                    alt={`${item.editionName} — ${item.title}`}
-                                                    fill
-                                                    sizes="(max-width: 768px) 100vw, 45vw"
-                                                    className="object-cover"
-                                                />
-                                            ) : (
-                                                <div className="relative h-full w-full flex flex-col items-center justify-center gap-2 p-6 text-center select-none">
-                                                    <span className="text-3xl sm:text-4xl font-black tracking-tight text-secondary">
-                                                        {item.editionName}
-                                                    </span>
-                                                    <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary-light/50">
-                                                        EDITION IMAGE
-                                                    </span>
-                                                </div>
-                                            )}
+                                        <div className="relative aspect-4/3 rounded-2xl overflow-hidden">
+                                            <div className="h-full w-full transform-gpu transition-transform duration-300 ease-out hover:-translate-y-1">
+                                                {item.image ? (
+                                                    <ThemeImage
+                                                        src={item.image}
+                                                        alt={`${item.editionName} — ${item.title}`}
+                                                        fill
+                                                        sizes="(max-width: 768px) 100vw, 45vw"
+                                                        className="object-cover"
+                                                    />
+                                                ) : (
+                                                    <div className="relative h-full w-full flex flex-col items-center justify-center gap-2 p-6 text-center select-none">
+                                                        <span className="text-3xl sm:text-4xl font-black tracking-tight text-secondary">
+                                                            {item.editionName}
+                                                        </span>
+                                                        <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary-light/50">
+                                                            EDITION IMAGE
+                                                        </span>
+                                                    </div>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
