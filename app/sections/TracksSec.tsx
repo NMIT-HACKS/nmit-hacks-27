@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ThemeImage from "../components/ThemeImage";
 
 const TRACKS = [
     {
@@ -30,8 +31,6 @@ const TRACKS = [
 const TracksSec = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const [active, setActive] = useState(0);
-    const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
-    const firstRun = useRef(true);
 
     useLayoutEffect(() => {
         if (!sectionRef.current) return;
@@ -65,44 +64,6 @@ const TracksSec = () => {
         return () => ctx.revert();
     }, []);
 
-    useEffect(() => {
-        const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
-
-        const apply = (duration: number) => {
-            const mobile = isMobile();
-
-            cardRefs.current.forEach((el, i) => {
-                if (!el) return;
-                const isActive = i === active;
-
-                if (mobile) {
-                    gsap.to(el, {
-                        height: isActive ? 340 : 84,
-                        flexGrow: 0,
-                        duration,
-                        ease: "power3.inOut",
-                        overwrite: "auto",
-                    });
-                } else {
-                    gsap.to(el, {
-                        flexGrow: isActive ? 4 : 1,
-                        height: "auto",
-                        duration,
-                        ease: "power3.inOut",
-                        overwrite: "auto",
-                    });
-                }
-            });
-        };
-
-        apply(firstRun.current ? 0 : 0.7);
-        firstRun.current = false;
-
-        const onResize = () => apply(0);
-        window.addEventListener("resize", onResize);
-        return () => window.removeEventListener("resize", onResize);
-    }, [active]);
-
     return (
         <section
             ref={sectionRef}
@@ -129,27 +90,27 @@ const TracksSec = () => {
                         return (
                             <button
                                 key={track.name}
-                                ref={(el) => {
-                                    cardRefs.current[i] = el;
-                                }}
                                 type="button"
                                 onMouseEnter={() => setActive(i)}
                                 onFocus={() => setActive(i)}
                                 onClick={() => setActive(i)}
                                 aria-expanded={isActive}
-                                className="track-card group relative min-w-0 overflow-hidden rounded-3xl border-2 border-primary-light bg-primary-light text-left shadow-[6px_6px_0px_#0F0B14] p-5 md:p-6 cursor-pointer"
+                                className={`track-card group relative min-w-0 overflow-hidden rounded-3xl border-2 border-primary-light bg-primary-light text-left shadow-[6px_6px_0px_#0F0B14] p-5 md:p-6 cursor-pointer transition-[flex-grow,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:h-auto ${
+                                    isActive ? "h-85 md:flex-[4_1_0%]" : "h-21 md:flex-[1_1_0%]"
+                                }`}
                             >
-                                <img
+                                <ThemeImage
                                     src={track.image}
                                     alt=""
                                     aria-hidden="true"
                                     draggable={false}
-                                    className={`absolute inset-0 h-full w-full object-cover transition-[filter] duration-700 ease-out ${isActive ? "grayscale-0" : "grayscale"
-                                        }`}
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 40vw"
+                                    className="object-cover"
                                 />
 
                                 <div
-                                    className={`absolute inset-0 bg-linear-to-t from-primary-dark via-primary-dark/40 to-primary-dark/10 transition-opacity duration-700 ${isActive ? "opacity-70" : "opacity-95"
+                                    className={`absolute inset-0 bg-linear-to-t from-primary-dark via-primary-dark/45 to-primary-dark/15 transition-opacity duration-500 ${isActive ? "opacity-65" : "opacity-95"
                                         }`}
                                 />
 

@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import ThemeImage from "../components/ThemeImage";
 import SparkleIcon from "../svgFiles/SparkleIcon";
 import ArrowLeftIcon from "../svgFiles/ArrowLeftIcon";
 import ArrowRightIcon from "../svgFiles/ArrowRightIcon";
@@ -169,20 +169,15 @@ const GallerySec = () => {
 
                         <div className="relative rounded-3xl border-2 border-primary-dark bg-primary-light text-primary-dark p-3 sm:p-4 shadow-[8px_8px_0px_#0F0B14]">
                             <div className="relative aspect-16/10 rounded-2xl border-2 border-primary-dark overflow-hidden bg-primary-dark text-primary-light flex items-start p-5">
-                                {current.url ? (
-                                    <Image
-                                        src={current.url}
-                                        alt={`NMIT Hacks ${current.edition}`}
-                                        fill
-                                        priority
-                                        sizes="(max-width: 1024px) 100vw, 60vw"
-                                        className="object-cover"
-                                    />
-                                ) : (
-                                    <span className="rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3 py-0.5 text-[11px] font-bold">
-                                        {current.edition}
-                                    </span>
-                                )}
+                                <ThemeImage
+                                    key={current.url}
+                                    src={current.url}
+                                    alt={`NMIT Hacks ${current.edition}`}
+                                    fill
+                                    preload
+                                    sizes="(max-width: 1024px) 100vw, 60vw"
+                                    className="object-cover"
+                                />
                             </div>
 
                             <div className="mt-4 flex items-center justify-between gap-4 px-1">
@@ -227,19 +222,13 @@ const GallerySec = () => {
                                             }`}
                                     >
                                         <div className="relative aspect-4/3 rounded-xl border border-primary-dark overflow-hidden bg-primary-dark text-primary-light flex items-end p-2.5">
-                                            {item.url ? (
-                                                <Image
-                                                    src={item.url}
-                                                    alt={`NMIT Hacks ${item.edition}`}
-                                                    fill
-                                                    sizes="(max-width: 1024px) 50vw, 20vw"
-                                                    className="object-cover"
-                                                />
-                                            ) : (
-                                                <span className="text-[11px] font-bold uppercase tracking-wider text-secondary">
-                                                    {item.edition}
-                                                </span>
-                                            )}
+                                            <ThemeImage
+                                                src={item.url}
+                                                alt={`NMIT Hacks ${item.edition}`}
+                                                fill
+                                                sizes="(max-width: 1024px) 50vw, 20vw"
+                                                className="object-cover"
+                                            />
                                         </div>
                                     </button>
                                 );
@@ -282,19 +271,13 @@ const GallerySec = () => {
                                     className="text-left rounded-2xl border-2 border-primary-dark bg-primary-light text-primary-dark p-3 shadow-[4px_4px_0px_#FFB458] hover:-translate-y-1 transition-transform cursor-pointer"
                                 >
                                     <div className="relative aspect-4/3 rounded-xl border border-primary-dark overflow-hidden bg-primary-dark text-primary-light mb-2.5 flex items-end justify-between p-3">
-                                        {item.url ? (
-                                            <Image
-                                                src={item.url}
-                                                alt={`NMIT Hacks ${item.edition} #${item.id}`}
-                                                fill
-                                                sizes="(max-width: 1024px) 50vw, 25vw"
-                                                className="object-cover"
-                                            />
-                                        ) : (
-                                            <span className="text-xs font-bold uppercase text-secondary">
-                                                {item.edition}
-                                            </span>
-                                        )}
+                                        <ThemeImage
+                                            src={item.url}
+                                            alt={`NMIT Hacks ${item.edition} #${item.id}`}
+                                            fill
+                                            sizes="(max-width: 1024px) 50vw, 25vw"
+                                            className="object-cover"
+                                        />
                                     </div>
                                     <div className="flex items-center justify-between text-xs font-bold">
                                         <span>{item.edition}</span>

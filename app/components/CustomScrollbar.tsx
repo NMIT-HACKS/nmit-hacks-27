@@ -9,7 +9,9 @@ const CustomScrollbar = () => {
     const dragStartYRef = useRef(0);
     const dragStartScrollRef = useRef(0);
 
-    const syncThumb = useCallback(() => {
+    const metricsRef = useRef({ maxScroll: 0, thumbHeightPx: 0, travelPx: 0 });
+
+    const measure = useCallback(() => {
         const track = trackRef.current;
         const thumb = thumbRef.current;
         if (!track || !thumb) return;
@@ -21,23 +23,40 @@ const CustomScrollbar = () => {
 
         if (maxScroll <= 1) {
             track.style.opacity = "0";
+            metricsRef.current = { maxScroll: 0, thumbHeightPx: 0, travelPx: 0 };
             return;
         }
 
         track.style.opacity = "1";
+        const trackHeight = track.clientHeight;
         const ratio = clientHeight / scrollHeight;
-        const heightPct = Math.max(ratio * 100, 8);
-        const topPct = (window.scrollY / maxScroll) * (100 - heightPct);
+        const thumbHeightPx = Math.max(ratio * trackHeight, trackHeight * 0.08);
+        const travelPx = Math.max(trackHeight - thumbHeightPx, 0);
 
-        thumb.style.height = `${heightPct}%`;
-        thumb.style.top = `${topPct}%`;
+        thumb.style.height = `${thumbHeightPx}px`;
+        metricsRef.current = { maxScroll, thumbHeightPx, travelPx };
+    }, []);
+
+    const syncThumb = useCallback(() => {
+        const thumb = thumbRef.current;
+        if (!thumb) return;
+        const { maxScroll, travelPx } = metricsRef.current;
+        if (maxScroll <= 1) return;
+
+        const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+        const y = progress * travelPx;
+        thumb.style.transform = `translate3d(0, ${y}px, 0)`;
     }, []);
 
     useEffect(() => {
+        measure();
         syncThumb();
 
         const onScroll = () => syncThumb();
-        const onResize = () => syncThumb();
+        const onResize = () => {
+            measure();
+            syncThumb();
+        };
         const onMouseMove = (e: MouseEvent) => {
             if (!draggingRef.current || !trackRef.current) return;
             const doc = document.documentElement;
@@ -55,7 +74,7 @@ const CustomScrollbar = () => {
         window.addEventListener("mousemove", onMouseMove);
         window.addEventListener("mouseup", onMouseUp);
 
-        const observer = new ResizeObserver(syncThumb);
+        const observer = new ResizeObserver(onResize);
         observer.observe(document.body);
 
         return () => {
@@ -65,7 +84,7 @@ const CustomScrollbar = () => {
             window.removeEventListener("mouseup", onMouseUp);
             observer.disconnect();
         };
-    }, [syncThumb]);
+    }, [measure, syncThumb]);
 
     const handleThumbMouseDown = (e: React.MouseEvent) => {
         e.preventDefault();

@@ -1,31 +1,31 @@
 "use client";
 
-import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SparkleIcon from "../svgFiles/SparkleIcon";
+import ThemeImage from "../components/ThemeImage";
 
 const EDITIONS = [
     {
         editionName: "9th Edition • 2026",
-        title: "Tagline-1",
+        title: "Forge the Unthinkable",
         description:
-            "disc 1 disc 1 disc 1 disc 1 disc 1  disc 1 disc 1 disc 1 disc 1",
+            "With 7,100+ registrations, cutting-edge tech sessions on Gemini and GitHub Copilot, and unexpected midnight surprises, the 9th edition made its mark.",
         image: "/assets/gallery/2026/logo.webp",
     },
     {
         editionName: "8th Edition • 2025",
-        title: "Tagline-2",
+        title: "Code, Connect, Create: The Hub of Ideas",
         description:
-            "disc 2 disc 2 disc 2 disc 2 disc 2 disc 2 disc 2 disc 2 disc 2 ",
+            "Teamed up with Major League Hacking (MLH) to expand the tech experience, pulling in 5,800+ registrations and 3,600+ idea submissions.",
         image: "/assets/gallery/2025/logo.webp",
     },
     {
         editionName: "7th Edition • 2024",
-        title: "Tagline-3",
+        title: "India's Hottest Hackathon",
         description:
-            "disc 3 disc 3 disc 3 disc 3 disc 3 disc 3 disc 3 disc 3 disc 3 ",
+            "Built its entire identity around a super-volcano narrative, turning the edition's promo into something hard to forget.",
         image: "/assets/gallery/2024/logo.webp",
     },
 ];
@@ -226,9 +226,9 @@ const PastTimelineSec = () => {
                                         className={`past-image ${isEven ? "md:pl-6" : "md:order-1 md:pr-6"
                                             }`}
                                     >
-                                        <div className="relative aspect-4/3 rounded-2xl overflow-hidden transition-transform duration-300 hover:-translate-y-1">
+                                        <div className="relative aspect-4/3 rounded-2xl overflow-hidden transform-gpu transition-transform duration-300 hover:-translate-y-1">
                                             {item.image ? (
-                                                <Image
+                                                <ThemeImage
                                                     src={item.image}
                                                     alt={`${item.editionName} — ${item.title}`}
                                                     fill
@@ -253,9 +253,7 @@ const PastTimelineSec = () => {
                     </div>
                 </div>
 
-                <div className="relative flex justify-center items-center gap-3 text-secondary h-20 md:h-26">
-                    <span>The journey continues...</span>
-                </div>
+                <div className="relative flex justify-center items-center gap-3 text-secondary h-20 md:h-26" />
             </div>
         </section>
     );

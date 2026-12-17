@@ -324,7 +324,7 @@ const SponsorsSec = () => {
                             return (
                                 <div
                                     key={trimmedName || `past-sponsor-${idx}`}
-                                    className="sponsor-past inline-flex items-center gap-3 rounded-xl bg-primary-light text-primary-dark px-4 py-2.5 grayscale opacity-75 hover:opacity-100 transition-opacity duration-200 select-none"
+                                    className="sponsor-past inline-flex items-center gap-3 rounded-xl bg-primary-light text-primary-dark px-4 py-2.5 opacity-75 hover:opacity-100 transition-opacity duration-200 select-none"
                                 >
                                     {hasLogo && (
                                         <span className="inline-flex items-center justify-center shrink-0 [&_svg]:h-6 [&_svg]:w-auto [&_svg]:max-w-24">

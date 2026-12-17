@@ -150,19 +150,18 @@ const PrizesSec = () => {
                 const to = Number(el.dataset.to ?? 0);
                 const state = { value: 0 };
 
-                gsap.to(state, {
-                    value: to,
-                    duration: 1.6,
-                    ease: "power2.out",
-                    onUpdate: () => {
-                        el.textContent = format(state.value, el);
+                tl.to(
+                    state,
+                    {
+                        value: to,
+                        duration: 1.6,
+                        ease: "power2.out",
+                        onUpdate: () => {
+                            el.textContent = format(state.value, el);
+                        },
                     },
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top 85%",
-                        once: true,
-                    },
-                });
+                    0
+                );
             });
         }, sectionRef);
 
@@ -207,15 +206,19 @@ const PrizesSec = () => {
                     <div className="max-w-2xl">
                         <span className="prizes-intro inline-flex items-center gap-2 rounded-full border border-secondary/60 bg-primary px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-secondary mb-4 shadow-[3px_3px_0px_#0F0B14]">
                             <Trophy className="size-3.5" />
-                            PRIZES &amp; REWARDS
+                            PRIZE POOL
                         </span>
                         <h2 className="prizes-intro text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-primary-light">
-                            Build Bold.{" "}
-                            <span className="text-secondary">Win Big.</span>
+                            Prizes worth{" "}
+                            <span className="text-secondary">
+                                <span className="prize-count" data-to="150000" data-prefix="₹" data-comma="true">
+                                    ₹1,50,000
+                                </span>
+                            </span>
                         </h2>
                     </div>
                     <p className="prizes-intro max-w-sm font-sans text-sm sm:text-base text-primary-light/70 leading-relaxed">
-                        Top teams take home cash prizes, exclusive swag, and recognition across every track at NMIT Hacks.
+                        Top teams take home ₹1,00,000 across the podium and ₹50,000 in track prizes, plus swag and sponsor perks at NMIT Hacks.
                     </p>
                 </div>
 
@@ -265,7 +268,7 @@ const PrizesSec = () => {
                                     </span>
                                 </div>
 
-                                <ul className="space-y-2.5 border-t border-primary-light/15 pt-5 text-xs sm:text-sm text-primary-light/80">
+                                <ul className="space-y-2.5 pt-5 text-xs sm:text-sm text-primary-light/80">
                                     {prize.perks.map((perk) => (
                                         <li key={perk} className="flex items-start gap-2.5">
                                             <span

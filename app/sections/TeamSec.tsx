@@ -1,9 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { InstagramIcon, LinkedinIcon } from "../svgFiles/SocialIcons";
 import SparkleIcon from "../svgFiles/SparkleIcon";
+import ThemeImage from "../components/ThemeImage";
 
 const TEAM_DOMAINS = [
     "Tech Team",
@@ -21,7 +23,8 @@ const TEAM_MEMBERS: Record<
     Array<{ name: string; title: string; image: string, instagram: string, linkedin: string }>
 > = {
     "Tech Team": [
-        { name: "Aditya Sahu", title: "Tech Lead", image: "", instagram: "https://www.instagram.com/_yourstrulyadi_", linkedin: "https://www.linkedin.com/in/aditya-sahu-487a0a332" },
+        { name: "Aditya Sahu", title: "Tech Lead", image: "/assets/team/tech/aditya.webp", instagram: "https://www.instagram.com/_yourstrulyadi_", linkedin: "https://www.linkedin.com/in/aditya-sahu-487a0a332" },
+        { name: "Abhay surya", title: "Tech Mentor", image: "/assets/team/tech/abhay.webp", instagram: "https://www.instagram.com/abhay_surya25/", linkedin: "https://www.linkedin.com/in/abhay-surya-04b846338/" },
     ],
     "Operations Team": [
         { name: "Amrutha H", title: "Operations Co-Lead", image: "/assets/team/operation/amrutha.webp", instagram: "https://www.instagram.com/amrutha_rao____", linkedin: "https://www.linkedin.com/in/amrutha-h-01705a330" },
@@ -32,23 +35,88 @@ const TEAM_MEMBERS: Record<
         { name: "Komal", title: "Sponsorship Lead", image: "/assets/team/sponsorship/komal.webp", instagram: "https://www.instagram.com/komal__7307_", linkedin: "https://www.linkedin.com/in/komal-7307-" },
     ],
     "Design Team": [
+        { name: "Nishita Shenoy", title: "Design Lead", image: "/assets/team/design/nishita.webp", instagram: "https://www.instagram.com/_nishita.shenoy_", linkedin: "https://www.linkedin.com/in/nishita-shenoy-a73ab4335/" },
+        { name: "Spoorthi T", title: "Design Core", image: "/assets/team/design/spoorthi.webp", instagram: "https://www.instagram.com/spoorthi.t2", linkedin: "https://www.linkedin.com/in/spoorthi-t-100914357/" },
+        { name: "Kopal Vajpayee", title: "Design Mentor", image: "/assets/team/design/kopal.webp", instagram: "https://www.instagram.com/kopalllllllll", linkedin: "https://www.linkedin.com/in/kopal-vajpayee/" },
         { name: "Rashmika Ramesh", title: "Design Mentor", image: "/assets/team/design/rashmika.webp", instagram: "https://www.instagram.com/rashmika__157", linkedin: "https://www.linkedin.com/in/rashmika157" },
     ],
     "Social Media Team": [
-        { name: "Demo1", title: "Social Lead", image: "", instagram: "", linkedin: "" },
-        { name: "Demo2", title: "Social Mentor", image: "", instagram: "", linkedin: "" },
+        { name: "Priyanka", title: "Social Media Co-Lead", image: "/assets/team/socialmedia/priyanka.webp", instagram: "https://www.instagram.com/_.priya.nka._1", linkedin: "https://www.linkedin.com/in/priyanka-kumari-6ba37b328/" },
+        { name: "Jiah Ralph", title: "Social Media Co-Lead", image: "/assets/team/socialmedia/jiah.webp", instagram: "https://www.instagram.com/jiahralph", linkedin: "https://www.linkedin.com/in/jiah-ralph-506a83336/" },
+        { name: "Ananya Vishlavat", title: "Social Media Core", image: "/assets/team/socialmedia/ananya.webp", instagram: "https://www.instagram.com/_ananyavishlavat_", linkedin: "https://www.linkedin.com/in/ananya-teja-vishlavat-9a1906378/" },
+        { name: "Shreyansh Singh", title: "Social Media Mentor", image: "/assets/team/socialmedia/shreyansh.webp", instagram: "https://www.instagram.com/shreyansh_0505", linkedin: "https://www.linkedin.com/in/shreyansh-singh-424b0833a/" },
     ],
     "Content&Platform Team": [
         { name: "Rajesh Kannan R", title: "Content&Platform Co-Lead", image: "/assets/team/content-platform/rajesh.webp", instagram: "https://www.instagram.com/rajeshkannan164", linkedin: "https://www.linkedin.com/in/rajesh-kannan-0258b0384" },
+        { name: "Inaya Firdous", title: "Content&Platform Mentor", image: "/assets/team/content-platform/inaya.webp", instagram: "https://www.instagram.com/inayafir", linkedin: "https://www.linkedin.com/in/inayafirdous/" },
     ],
 };
 
 const TeamSec = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const cardsGridRef = useRef<HTMLDivElement>(null);
+    const hasAnimatedRef = useRef(false);
     const [selectedTeam, setSelectedTeam] = useState<TeamDomain>("Tech Team");
     const members = TEAM_MEMBERS[selectedTeam].slice(0, 5);
 
+    useLayoutEffect(() => {
+        if (!sectionRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                defaults: { ease: "power3.out" },
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top 85%",
+                    once: true,
+                },
+            });
+
+            tl.fromTo(
+                ".team-intro",
+                { autoAlpha: 0, y: 24 },
+                { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.7, clearProps: "transform" }
+            ).fromTo(
+                ".team-tab-btn",
+                { autoAlpha: 0, y: 14 },
+                { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.45, clearProps: "transform" },
+                "-=0.4"
+            );
+        }, sectionRef);
+
+        return () => ctx.revert();
+    }, []);
+
+    useEffect(() => {
+        if (!cardsGridRef.current) return;
+        const cards = cardsGridRef.current.querySelectorAll<HTMLElement>(".team-card");
+        if (cards.length === 0) return;
+
+        const ctx = gsap.context(() => {
+            gsap.fromTo(
+                cards,
+                { autoAlpha: 0, y: hasAnimatedRef.current ? 18 : 28, scale: 0.97 },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    scale: 1,
+                    stagger: 0.06,
+                    duration: 0.48,
+                    ease: "power3.out",
+                    clearProps: "transform",
+                    overwrite: "auto",
+                }
+            );
+        }, cardsGridRef);
+
+        hasAnimatedRef.current = true;
+        return () => ctx.revert();
+    }, [selectedTeam]);
+
     return (
         <section
+            ref={sectionRef}
             id="team"
             className="relative bg-primary text-primary-light py-20 md:py-28 px-5 sm:px-8 lg:px-14 overflow-x-clip"
         >
@@ -73,13 +141,13 @@ const TeamSec = () => {
                 <div className="relative text-center max-w-2xl mx-auto mb-10">
                     <SparkleIcon className="hidden sm:block size-4 text-secondary/80 absolute -top-3 right-12 rotate-12 pointer-events-none" />
                     <SparkleIcon className="hidden sm:block size-3.5 text-primary-light/65 absolute bottom-2 left-10 -rotate-15 pointer-events-none" />
-                    <span className="inline-block -rotate-2 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
+                    <span className="team-intro inline-block -rotate-2 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-3.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
                         THE CREW BEHIND IT
                     </span>
-                    <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
+                    <h2 className="team-intro text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
                         Meet the Team
                     </h2>
-                    <p className="mt-3 font-sans text-sm sm:text-base text-primary-light/85 leading-relaxed">
+                    <p className="team-intro mt-3 font-sans text-sm sm:text-base text-primary-light/85 leading-relaxed">
                         The student organizers running tracks, ops, design, and logistics for NMIT Hacks 10th Edition.
                     </p>
                 </div>
@@ -92,8 +160,8 @@ const TeamSec = () => {
                                 key={team}
                                 type="button"
                                 onClick={() => setSelectedTeam(team)}
-                                className={`rounded-full border-2 border-primary-dark px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-150 cursor-pointer ${isSelected
-                                    ? "bg-secondary text-primary-dark shadow-[3px_3px_0px_#0F0B14]"
+                                className={`team-tab-btn rounded-full border-2 border-primary-dark px-4 py-2 text-xs font-bold uppercase tracking-wider transition-[background-color,color,box-shadow,transform] duration-200 ease-out cursor-pointer ${isSelected
+                                    ? "bg-secondary text-primary-dark shadow-[3px_3px_0px_#0F0B14] -translate-y-0.5"
                                     : "bg-primary-dark text-primary-light hover:bg-white hover:text-primary-dark"
                                     }`}
                             >
@@ -103,20 +171,21 @@ const TeamSec = () => {
                     })}
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-6">
+                <div ref={cardsGridRef} className="flex flex-wrap justify-center gap-6">
                     {members.map((member) => (
                         <div
                             key={member.name}
-                            className="group relative w-full sm:w-64 h-[400px] shrink-0 overflow-hidden rounded-3xl border-2 border-primary-dark bg-primary-dark text-primary-light shadow-[6px_6px_0px_#0F0B14] transition-all duration-300 hover:-translate-y-2 hover:shadow-[10px_10px_0px_#FFB458]"
+                            className="team-card group relative w-full sm:w-64 h-100 shrink-0 overflow-hidden rounded-3xl border-2 border-primary-dark bg-primary-dark text-primary-light shadow-[6px_6px_0px_#0F0B14] transition-[transform,box-shadow] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[10px_10px_0px_#FFB458]"
                         >
                             <div className="absolute inset-0 overflow-hidden">
                                 {member.image ? (
-                                    <Image
+                                    <ThemeImage
+                                        key={member.image}
                                         src={member.image}
                                         alt={member.name}
                                         fill
                                         sizes="(max-width: 640px) 100vw, 256px"
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                                     />
                                 ) : (
                                     <div className="relative h-full w-full flex flex-col items-center justify-center gap-2 select-none">
@@ -127,22 +196,20 @@ const TeamSec = () => {
                                 )}
                             </div>
 
-                            <div className="absolute inset-0 bg-linear-to-b from-primary-dark/10 via-primary-dark/30 to-primary-dark/90" />
+                            <div className="absolute inset-0 bg-linear-to-b from-primary-dark/10 via-primary-dark/10 to-primary-dark/95" />
 
                             <div className="absolute top-5 left-5 z-10 h-1 w-12 rounded-full bg-secondary" />
 
-                            <div className="pointer-events-none absolute left-5 top-12 z-10 -translate-x-2 opacity-0 transition-all duration-400 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100">
-                                <div className="flex flex-col items-end gap-2 [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
-                                    <h3 className="text-lg font-black uppercase tracking-tight text-primary-light leading-none">
-                                        {member.name}
-                                    </h3>
-                                    <p className="text-xs font-bold uppercase tracking-wider text-secondary leading-none">
-                                        {member.title}
-                                    </p>
-                                </div>
+                            <div className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex flex-col items-center gap-1.5 px-4 text-center">
+                                <h3 className="text-lg font-black uppercase tracking-tight text-primary-light leading-none">
+                                    {member.name}
+                                </h3>
+                                <p className="text-xs font-bold uppercase tracking-wider text-secondary leading-none">
+                                    {member.title}
+                                </p>
                             </div>
 
-                            <div className="absolute top-4 right-4 z-20 flex flex-col gap-2.5 translate-x-4 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100">
+                            <div className="absolute top-10 left-6 z-20 flex flex-col gap-2.5 -translate-y-3 opacity-0 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                                 <a
                                     href={`${member.linkedin}`}
                                     target="_blank"
