@@ -56,7 +56,7 @@ const TEAM_MEMBERS: Record<
     "Content&Platform Team": [
         { name: "Rajesh Kannan R", title: "Content&Platform Co-Lead", image: "/assets/team/content-platform/rajesh.webp", instagram: "https://www.instagram.com/rajeshkannan164", linkedin: "https://www.linkedin.com/in/rajesh-kannan-0258b0384" },
         { name: "Divyajyothi J", title: "Content&Platform Core", image: "/assets/team/content-platform/divyajyothi.webp", instagram: "https://www.instagram.com/divyajyothi_djms", linkedin: "https://www.linkedin.com/in/divyajyothi-j-137542379/" },
-        { name: "Kanishka Khaitan", title: "Content&Platform Core", image: "/assets/team/content-platform/kanishka.webp", instagram: "https://www.instagram.com/__kanishka__khaitan/", linkedin: "https://www.linkedin.com/in/kanishka-khaitan/" },
+        { name: "Kanishka Khaitan", title: "Content&Platform Mentor", image: "/assets/team/content-platform/kanishka.webp", instagram: "https://www.instagram.com/__kanishka__khaitan/", linkedin: "https://www.linkedin.com/in/kanishka-khaitan/" },
         { name: "Inaya Firdous", title: "Content&Platform Mentor", image: "/assets/team/content-platform/inaya.webp", instagram: "https://www.instagram.com/inayafir", linkedin: "https://www.linkedin.com/in/inayafirdous/" },
     ],
 };
@@ -67,7 +67,7 @@ const TeamSec = () => {
     const hasAnimatedRef = useRef(false);
     const isSwitchingRef = useRef(false);
     const [selectedTeam, setSelectedTeam] = useState<TeamDomain>("Tech Team");
-    const members = TEAM_MEMBERS[selectedTeam].slice(0, 5);
+    const members = TEAM_MEMBERS[selectedTeam].slice(0, 10);
 
     useEffect(() => {
         const urls = Object.values(TEAM_MEMBERS)
