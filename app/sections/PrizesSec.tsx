@@ -84,14 +84,15 @@ const PrizesSec = () => {
     const sectionRef = useRef<HTMLElement>(null);
 
     useLayoutEffect(() => {
-        if (!sectionRef.current) return;
+        const section = sectionRef.current;
+        if (!section) return;
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
                 defaults: { ease: "power4.out" },
                 scrollTrigger: {
-                    trigger: sectionRef.current,
+                    trigger: section,
                     start: "top 85%",
                     once: true,
                 },
@@ -134,7 +135,7 @@ const PrizesSec = () => {
                 );
 
             const counters = Array.from(
-                sectionRef.current!.querySelectorAll<HTMLElement>(".prize-count")
+                section.querySelectorAll<HTMLElement>(".prize-count")
             );
 
             const format = (value: number, el: HTMLElement) => {
@@ -163,11 +164,14 @@ const PrizesSec = () => {
                     0
                 );
             });
-        }, sectionRef);
+        }, section);
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
 
-        return () => ctx.revert();
+        return () => {
+            cancelAnimationFrame(rafId);
+            ctx.revert();
+        };
     }, []);
 
     return (

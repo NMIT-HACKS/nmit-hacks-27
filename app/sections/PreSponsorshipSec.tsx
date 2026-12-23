@@ -88,21 +88,22 @@ const PreSponsorshipSec = () => {
     const sectionRef = useRef<HTMLElement>(null);
 
     useLayoutEffect(() => {
-        if (!sectionRef.current) return;
+        const section = sectionRef.current;
+        if (!section) return;
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
             const slabs = Array.from(
-                sectionRef.current!.querySelectorAll<HTMLElement>(".sponsor-slab")
+                section.querySelectorAll<HTMLElement>(".sponsor-slab")
             );
             const arrows = Array.from(
-                sectionRef.current!.querySelectorAll<HTMLElement>(".sponsor-arrow")
+                section.querySelectorAll<HTMLElement>(".sponsor-arrow")
             );
 
             const tl = gsap.timeline({
                 defaults: { ease: "power4.out" },
                 scrollTrigger: {
-                    trigger: sectionRef.current,
+                    trigger: section,
                     start: "top 85%",
                     once: true,
                 },
@@ -138,11 +139,14 @@ const PreSponsorshipSec = () => {
                     );
                 }
             });
-        }, sectionRef);
+        }, section);
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
 
-        return () => ctx.revert();
+        return () => {
+            cancelAnimationFrame(rafId);
+            ctx.revert();
+        };
     }, []);
 
     return (

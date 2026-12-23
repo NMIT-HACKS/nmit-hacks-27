@@ -19,7 +19,7 @@ import CountdownSec from "./sections/CountdownSec";
 
 export default function Home() {
     return (
-        <div className="bg-primary-light">
+        <div className="bg-primary-light overflow-x-clip">
             <HeroSec />
             <RibbonSec />
             <AboutSec />

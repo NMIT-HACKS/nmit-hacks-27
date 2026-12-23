@@ -17,6 +17,7 @@ const HeroSec = () => {
     useLayoutEffect(() => {
         gsap.set(".hero-hacks-pill", { rotation: -3 });
         gsap.set([".hero-edition-badge", ".sm-toggle-btn", ".hero-logo"], { opacity: 0, y: -20 });
+        gsap.set([".hero-word-nmit", ".hero-hacks-pill", ".hero-year", ".hero-detail-line", ".hero-cta"], { opacity: 1 });
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
@@ -247,10 +248,10 @@ const HeroSec = () => {
 
             <div className="absolute inset-0 z-0 bg-linear-to-b from-primary-dark/40 via-primary-dark/70 to-primary-dark" />
 
-            <div className="hero-logo pointer-events-none absolute inset-x-0 top-1 z-20 flex justify-center sm:top-2">
+            <div className="hero-logo opacity-0 pointer-events-none absolute inset-x-0 top-1 z-20 flex justify-center sm:top-2">
                 <HeroLogoBadge />
             </div>
-            <div className="hero-edition-badge">
+            <div className="hero-edition-badge opacity-0">
                 <EditionBadge />
             </div>
             <StaggeredMenu />
@@ -263,7 +264,7 @@ const HeroSec = () => {
                             <span
                                 onMouseEnter={handleNmitEnter}
                                 onMouseLeave={handleNmitLeave}
-                                className="hero-word-nmit inline-block cursor-default text-primary-light"
+                                className="hero-word-nmit opacity-0 inline-block cursor-default text-primary-light"
                             >
                                 NMIT
                             </span>
@@ -273,14 +274,14 @@ const HeroSec = () => {
                             <span
                                 onMouseEnter={handleHacksEnter}
                                 onMouseLeave={handleHacksLeave}
-                                className="hero-hacks-pill inline-block cursor-pointer rounded-3xl border-2 border-primary-light bg-secondary px-5 py-1 text-primary-dark shadow-[8px_8px_0px_#3B146B] sm:px-7"
+                                className="hero-hacks-pill opacity-0 inline-block cursor-pointer rounded-3xl border-2 border-primary-light bg-secondary px-5 py-1 text-primary-dark shadow-[8px_8px_0px_#3B146B] sm:px-7"
                             >
                                 Hacks
                             </span>
                             <span
                                 onMouseEnter={handleYearEnter}
                                 onMouseLeave={handleYearLeave}
-                                className="hero-year inline-block cursor-default text-secondary"
+                                className="hero-year opacity-0 inline-block cursor-default text-secondary"
                             >
                                 '27
                             </span>
@@ -291,17 +292,17 @@ const HeroSec = () => {
                 <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
                     <div className="max-w-2xl space-y-2.5">
                         <p
-                            className="hero-detail-line inline-block cursor-default font-mono text-xs font-bold uppercase tracking-[0.25em] text-secondary sm:text-sm lg:text-base"
+                            className="hero-detail-line opacity-0 inline-block cursor-default font-mono text-xs font-bold uppercase tracking-[0.25em] text-secondary sm:text-sm lg:text-base"
                         >
                             [ 19th - 21st March 2027 ]
                         </p>
                         <p
-                            className="hero-detail-line cursor-default font-mono text-base font-bold uppercase tracking-wide text-primary-light/95 sm:text-lg lg:text-xl"
+                            className="hero-detail-line opacity-0 cursor-default font-mono text-base font-bold uppercase tracking-wide text-primary-light/95 sm:text-lg lg:text-xl"
                         >
                             National-Level 48-Hours Hackathon
                         </p>
                         <p
-                            className="hero-detail-line cursor-default font-mono text-xs leading-relaxed text-primary-light/85 sm:text-sm lg:text-base"
+                            className="hero-detail-line opacity-0 cursor-default font-mono text-xs leading-relaxed text-primary-light/85 sm:text-sm lg:text-base"
                         >
                             Student-Organized | Dept. of CSE, Nitte Meenakshi Institute of Technology, Bengaluru
                         </p>
@@ -312,7 +313,7 @@ const HeroSec = () => {
                             href="#"
                             onMouseEnter={handleCtaEnter}
                             onMouseLeave={handleCtaLeave}
-                            className="hero-cta group relative inline-flex items-center gap-2.5 pb-2 font-mono text-base font-black uppercase tracking-wider text-secondary sm:text-lg"
+                            className="hero-cta opacity-0 group relative inline-flex items-center gap-2.5 pb-2 font-mono text-base font-black uppercase tracking-wider text-secondary sm:text-lg"
                         >
                             <span>Register now</span>
                             <span data-direction="top-right" className="cta-arrow inline-block text-xl leading-none"><TopRightArrowIcon /></span>
@@ -323,7 +324,7 @@ const HeroSec = () => {
                             href="#tracks"
                             onMouseEnter={handleCtaEnter}
                             onMouseLeave={handleCtaLeave}
-                            className="hero-cta group relative inline-flex items-center gap-2.5 pb-2 font-mono text-base font-bold uppercase tracking-wider text-primary-light sm:text-lg"
+                            className="hero-cta opacity-0 group relative inline-flex items-center gap-2.5 pb-2 font-mono text-base font-bold uppercase tracking-wider text-primary-light sm:text-lg"
                         >
                             <span>Explore tracks</span>
                             <span data-direction="right" className="cta-arrow inline-block text-xl leading-none"><ArrowRightIcon /></span>

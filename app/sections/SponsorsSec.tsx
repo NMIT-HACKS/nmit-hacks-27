@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SparkleIcon from "../svgFiles/SparkleIcon";
 import BlackboardLogo from "../svgFiles/sponsorLogos/BlackboardLogo";
 import DevfolioLogo from "../svgFiles/sponsorLogos/DevfolioLogo";
 import ElevenlabLogo from "../svgFiles/sponsorLogos/ElevenlabLogo";
@@ -20,30 +21,28 @@ import SnowflakeLogo from "../svgFiles/sponsorLogos/SnowflakeLogo";
 import SolanaLogo from "../svgFiles/sponsorLogos/SolanaLogo";
 import ThedevarmyLogo from "../svgFiles/sponsorLogos/ThedevarmyLogo";
 import VultrLogo from "../svgFiles/sponsorLogos/VultrLogo";
+import CodeCraftersLogo from "../svgFiles/sponsorLogos/CodeCraftersLogo";
+import XyzLogo from "../svgFiles/sponsorLogos/XyzLogo";
+import YellowAiLogo from "../svgFiles/sponsorLogos/YellowAiLogo";
+import GiveMyCertificateLogo from "../svgFiles/sponsorLogos/GiveMyCertificateLogo";
+import TopRightArrowIcon from "../svgFiles/TopRightArrowIcon";
+import AppwriteLogo from "../svgFiles/sponsorLogos/AppwriteLogo";
 
-const DIAMOND_SPONSOR = {
-    name: "ABC1",
-    short: "LOGO",
-    note: "Co-hosting the 10th Edition and powering GPU & cloud credits for every finalist team.",
-    href: "#contact",
+type SponsorItem = {
+    name: string;
+    Logo?: React.ComponentType | "";
+    href: string;
 };
 
-const PLATINUM_SPONSORS = [
-    { name: "ABC2", short: "LOGO", role: "AI Data & Retrieval Partner", href: "#contact" },
-    { name: "ABC3", short: "LOGO", role: "Web3 & DevTools Partner", href: "#contact" },
+const PLATINUM_SPONSORS: SponsorItem[] = [
+    { name: "GitHub", Logo: GithubLogo, href: "https://github.com" },
+    { name: "Hackculture", Logo: HackcultureLogo, href: "https://hackculture.io" },
+    { name: "Logitech", Logo: LogitechLogo, href: "https://www.logitech.com" },
 ];
 
-const GOLD_SPONSORS = [
-    { name: "ABC4", short: "LOGO", role: "Realtime Backend", href: "#contact" },
-    { name: "ABC5", short: "LOGO", role: "CI/CD & Hosting", href: "#contact" },
-    { name: "ABC6", short: "LOGO", role: "Security & Auth", href: "#contact" },
-];
-
-const SILVER_SPONSORS = [
-    { name: "ABC7", short: "LOGO", href: "#contact" },
-    { name: "ABC8", short: "LOGO", href: "#contact" },
-    { name: "ABC9", short: "LOGO", href: "#contact" },
-    { name: "ABC10", short: "LOGO", href: "#contact" },
+const IN_KIND_SPONSORS: SponsorItem[] = [
+    { name: "CodeCrafters", Logo: CodeCraftersLogo, href: "https://codecrafters.io" },
+    { name: ".xyz", Logo: XyzLogo, href: "https://gen.xyz" },
 ];
 
 const PAST_SPONSORS = [
@@ -64,11 +63,11 @@ const PAST_SPONSORS = [
     { name: "", Logo: BlackboardLogo },
     { name: "OSCode", Logo: OscodeLogo },
     { name: "TheDevArmy", Logo: ThedevarmyLogo },
-    { name: "Yellow Hills AI", Logo: "" },
-    { name: "Give My Certificate", Logo: "" },
+    { name: "Yellow Hills AI", Logo: YellowAiLogo },
+    { name: "Give My Certificate", Logo: GiveMyCertificateLogo },
     { name: "HulChul.in", Logo: "" },
-    { name: ".xyz", Logo: "" },
-    { name: "appwrite", Logo: "" },
+    { name: ".xyz", Logo: XyzLogo },
+    { name: "appwrite", Logo: AppwriteLogo },
 ];
 
 const SponsorsSec = () => {
@@ -101,12 +100,6 @@ const SponsorsSec = () => {
                     "-=0.3"
                 )
                 .fromTo(
-                    ".sponsor-diamond",
-                    { autoAlpha: 0, y: 40, scale: 0.98 },
-                    { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, clearProps: "transform" },
-                    "-=0.3"
-                )
-                .fromTo(
                     ".sponsor-card",
                     { autoAlpha: 0, y: 30 },
                     { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.6, clearProps: "transform" },
@@ -127,27 +120,33 @@ const SponsorsSec = () => {
                 );
         }, section);
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
 
-        return () => ctx.revert();
+        return () => {
+            cancelAnimationFrame(rafId);
+            ctx.revert();
+        };
     }, []);
 
     return (
         <section
             ref={sectionRef}
             id="sponsors"
-            className="bg-primary-light text-primary-dark border-t-2 border-primary-dark pt-20 md:pt-28"
+            className="relative bg-primary-light text-primary-dark border-t-2 border-primary-dark pt-20 md:pt-28 overflow-x-clip"
         >
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-14">
+            <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-14 relative">
+                <SparkleIcon className="hidden sm:block size-5 text-primary/40 absolute -top-6 right-12 rotate-12 pointer-events-none" />
+                <SparkleIcon className="hidden md:block size-4 text-secondary absolute top-16 right-1/3 -rotate-12 pointer-events-none" />
+
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                     <div>
-                        <span className="sponsor-intro inline-block rounded-full border-2 border-primary-dark bg-secondary px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
+                        <span className="sponsor-intro inline-block -rotate-2 rounded-full border-2 border-primary-dark bg-secondary px-3.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-[2px_2px_0px_#0F0B14]">
                             OUR SPONSORS
                         </span>
                         <h2 className="sponsor-intro text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06]">
-                            Powered by teams
+                            Backed by teams
                             <br />
-                            backing the build.
+                            <span className="text-primary">powering the build.</span>
                         </h2>
                     </div>
                     <p className="sponsor-intro max-w-sm font-sans text-sm sm:text-base text-primary-dark/75 leading-relaxed">
@@ -155,155 +154,118 @@ const SponsorsSec = () => {
                     </p>
                 </div>
 
-                <div className="mb-12">
-                    <div className="sponsor-label flex items-center gap-3 mb-4">
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                            {"DIAMOND SPONSOR"}
+                {/* Platinum Sponsors */}
+                <div className="mb-14">
+                    <div className="sponsor-label flex items-center gap-3 mb-6">
+                        <span className="inline-flex items-center gap-2 rounded-full border-2 border-primary-dark bg-primary px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-secondary shadow-[2px_2px_0px_#0F0B14]">
+                            <SparkleIcon className="size-3.5 text-secondary" />
+                            PLATINUM PARTNERS
                         </span>
                         <span className="h-0.5 flex-1 bg-primary-dark/15" />
+                        <span className="hidden sm:inline text-[11px] font-bold uppercase tracking-widest text-primary-dark/45">
+                            {`0${PLATINUM_SPONSORS.length} FEATURED`}
+                        </span>
                     </div>
 
-                    <a
-                        href={DIAMOND_SPONSOR.href}
-                        className="sponsor-diamond group block rounded-3xl border-2 border-primary-dark bg-primary text-primary-light p-7 sm:p-10 shadow-[8px_8px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[10px_10px_0px_#0F0B14]"
-                    >
-                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                            <div className="flex items-start sm:items-center gap-5">
-                                <span className="inline-flex h-16 w-16 sm:h-20 sm:w-20 shrink-0 items-center justify-center rounded-2xl border-2 border-primary-dark bg-secondary text-primary-dark text-2xl sm:text-3xl font-black shadow-[4px_4px_0px_#0F0B14]">
-                                    {DIAMOND_SPONSOR.short}
-                                </span>
-                                <div>
-                                    <span className="inline-block rounded-full bg-primary-dark text-secondary px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest border border-secondary/40">
-                                        PRESENTING PARTNER
-                                    </span>
-                                    <h3 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight leading-none">
-                                        {DIAMOND_SPONSOR.name}
-                                    </h3>
-                                    <p className="mt-2 font-sans text-sm sm:text-base text-primary-light/80 max-w-xl">
-                                        {DIAMOND_SPONSOR.note}
-                                    </p>
-                                </div>
-                            </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {PLATINUM_SPONSORS.map(({ name, Logo, href }, idx) => {
+                            const hasLogo = typeof Logo === "function";
+                            return (
+                                <div key={name} className="sponsor-card">
+                                    <a
+                                        href={href}
+                                        target="_blank"
+                                        className="group relative flex h-full flex-col justify-between rounded-3xl border-2 border-primary-dark bg-secondary text-primary-dark p-6 shadow-[8px_8px_0px_#0F0B14] transition-[transform,box-shadow] duration-200 hover:-translate-y-1.5 hover:shadow-[10px_10px_0px_#3B146B]"
+                                    >
+                                        <div className="flex items-center justify-between gap-3">
+                                            <span className="font-mono text-xs font-black tracking-widest text-primary-dark/60">
+                                                {`0${idx + 1}`}
+                                            </span>
+                                            <span className="rounded-full border-2 border-primary-dark bg-primary text-secondary px-3 py-0.5 text-[10px] font-bold uppercase tracking-widest">
+                                                PLATINUM
+                                            </span>
+                                        </div>
 
-                            <div className="flex items-center justify-between lg:flex-col lg:items-end gap-3 shrink-0">
-                                <span className="inline-flex items-center gap-2 rounded-full border-2 border-primary-dark bg-secondary text-primary-dark px-5 py-2.5 text-xs font-bold shadow-[3px_3px_0px_#0F0B14] group-hover:translate-x-0.5 transition-transform">
-                                    Partner Spotlight ↗
-                                </span>
-                            </div>
-                        </div>
-                    </a>
+                                        {/* Proud centered logo stage */}
+                                        <div className="my-6 flex h-28 sm:h-32 w-full items-center justify-center rounded-2xl border-2 border-primary-dark bg-primary-light px-6 shadow-[4px_4px_0px_#0F0B14] transition-transform duration-200 group-hover:scale-[1.02]">
+                                            <div className="flex items-center justify-center text-primary-dark [&_svg]:h-12 sm:[&_svg]:h-14 [&_svg]:w-auto [&_svg]:max-w-44">
+                                                {hasLogo ? (
+                                                    <Logo />
+                                                ) : (
+                                                    <span className="text-sm font-black tracking-widest">
+                                                        LOGO
+                                                    </span>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center justify-between gap-4 border-t-2 border-primary-dark/15 pt-4">
+                                            <h3 className="text-2xl font-black tracking-tight leading-none">
+                                                {name}
+                                            </h3>
+                                            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-primary-dark bg-primary-light text-sm font-black transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-primary group-hover:text-secondary">
+                                                <TopRightArrowIcon />
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            );
+                        })}
+                    </div>
                 </div>
 
-                <div className="mb-12">
-                    <div className="sponsor-label flex items-center gap-3 mb-4">
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                            {"PLATINUM SPONSORS"}
+                {/* In-Kind Sponsors */}
+                <div className="pb-20">
+                    <div className="sponsor-label flex items-center gap-3 mb-6">
+                        <span className="inline-flex items-center gap-2 rounded-full border-2 border-primary-dark bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary shadow-[2px_2px_0px_#0F0B14]">
+                            IN-KIND PARTNERS
                         </span>
                         <span className="h-0.5 flex-1 bg-primary-dark/15" />
+                        <span className="hidden sm:inline text-[11px] font-bold uppercase tracking-widest text-primary-dark/45">
+                            {`0${IN_KIND_SPONSORS.length} SUPPORTING`}
+                        </span>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {PLATINUM_SPONSORS.map((sponsor) => (
-                            <a
-                                key={sponsor.name}
-                                href={sponsor.href}
-                                className="sponsor-card group rounded-3xl border-2 border-primary-dark bg-secondary text-primary-dark p-6 sm:p-8 min-h-44 flex flex-col justify-between shadow-[6px_6px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0px_#0F0B14]"
-                            >
-                                <div className="flex items-start justify-between gap-4">
-                                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border-2 border-primary-dark bg-primary-dark text-secondary text-base font-black">
-                                        {sponsor.short}
-                                    </span>
-                                    <span className="rounded-full border border-primary-dark bg-white px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                                        PLATINUM
-                                    </span>
+                        {IN_KIND_SPONSORS.map(({ name, Logo, href }) => {
+                            const hasLogo = typeof Logo === "function";
+                            return (
+                                <div key={name} className="sponsor-card">
+                                    <a
+                                        href={href}
+                                        target="_blank"
+                                        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-2xl border-2 border-primary-dark bg-white text-primary-dark p-5 sm:p-6 shadow-[6px_6px_0px_#0F0B14] transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0px_#FFB458]"
+                                    >
+                                        <div className="flex items-center gap-5 min-w-0">
+                                            <div className="flex h-20 w-28 sm:w-32 shrink-0 items-center justify-center rounded-xl border-2 border-primary-dark bg-primary-light px-4 shadow-[3px_3px_0px_#0F0B14] transition-transform duration-200 group-hover:scale-[1.03]">
+                                                <div className="flex items-center justify-center text-primary-dark [&_svg]:h-9 sm:[&_svg]:h-10 [&_svg]:w-auto [&_svg]:max-w-24">
+                                                    {hasLogo ? (
+                                                        <Logo />
+                                                    ) : (
+                                                        <span className="text-xs font-black tracking-widest">
+                                                            LOGO
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </div>
+
+                                            <div className="min-w-0">
+                                                <span className="inline-block rounded-full border border-primary-dark/25 bg-primary-light px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                                                    IN-KIND
+                                                </span>
+                                                <h3 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight leading-none truncate">
+                                                    {name}
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <span className="inline-flex h-10 w-10 shrink-0 self-end sm:self-center items-center justify-center rounded-full border-2 border-primary-dark bg-primary-light text-sm font-black transition-colors duration-200 group-hover:bg-secondary">
+                                            <TopRightArrowIcon />
+                                        </span>
+                                    </a>
                                 </div>
-
-                                <div className="mt-6 flex items-end justify-between gap-4">
-                                    <div>
-                                        <h3 className="text-2xl sm:text-3xl font-black tracking-tight leading-none">
-                                            {sponsor.name}
-                                        </h3>
-                                        <p className="mt-2 font-sans text-xs sm:text-sm text-primary-dark/80 font-medium">
-                                            {sponsor.role}
-                                        </p>
-                                    </div>
-                                    <span className="text-lg font-bold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                                        ↗
-                                    </span>
-                                </div>
-                            </a>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="mb-12">
-                    <div className="sponsor-label flex items-center gap-3 mb-4">
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                            {"GOLD SPONSORS"}
-                        </span>
-                        <span className="h-0.5 flex-1 bg-primary-dark/15" />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {GOLD_SPONSORS.map((sponsor) => (
-                            <a
-                                key={sponsor.name}
-                                href={sponsor.href}
-                                className="sponsor-card group rounded-2xl border-2 border-primary-dark bg-white text-primary-dark p-5 sm:p-6 flex flex-col justify-between min-h-34 shadow-[4px_4px_0px_#0F0B14] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#0F0B14]"
-                            >
-                                <div className="flex items-center justify-between gap-3">
-                                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-primary-dark bg-primary text-secondary text-xs font-bold">
-                                        {sponsor.short}
-                                    </span>
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary-dark/60">
-                                        GOLD
-                                    </span>
-                                </div>
-
-                                <div className="mt-5 flex items-end justify-between gap-2">
-                                    <div>
-                                        <h3 className="text-lg sm:text-xl font-bold tracking-tight leading-none">
-                                            {sponsor.name}
-                                        </h3>
-                                        <p className="mt-1.5 font-sans text-xs text-primary-dark/70">
-                                            {sponsor.role}
-                                        </p>
-                                    </div>
-                                    <span className="text-sm font-bold text-primary group-hover:translate-x-0.5 transition-transform">
-                                        ↗
-                                    </span>
-                                </div>
-                            </a>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="pb-20">
-                    <div className="sponsor-label flex items-center gap-3 mb-4">
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                            {"SILVER SPONSORS"}
-                        </span>
-                        <span className="h-0.5 flex-1 bg-primary-dark/15" />
-                    </div>
-
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                        {SILVER_SPONSORS.map((sponsor) => (
-                            <a
-                                key={sponsor.name}
-                                href={sponsor.href}
-                                className="sponsor-card group rounded-xl border-2 border-primary-dark bg-primary-light px-4 py-3.5 flex items-center justify-between gap-3 transition-all duration-150 hover:bg-white hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#0F0B14]"
-                            >
-                                <div className="flex items-center gap-2.5 min-w-0">
-                                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-primary-dark bg-primary-dark/10 text-[10px] font-bold">
-                                        {sponsor.short}
-                                    </span>
-                                    <span className="text-sm font-bold truncate">{sponsor.name}</span>
-                                </div>
-                                <span className="text-xs opacity-50 group-hover:opacity-100 transition-opacity">
-                                    ↗
-                                </span>
-                            </a>
-                        ))}
+                            );
+                        })}
                     </div>
                 </div>
             </div>

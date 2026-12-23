@@ -13,6 +13,7 @@
 /* Hide native page scrollbar in favor of CustomScrollbar */
 html,
 body {
+    overflow-x: clip;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }

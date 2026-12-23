@@ -207,7 +207,7 @@ const PastTimelineSec = () => {
                                             }`}
                                     >
                                         <div className="relative aspect-4/3 rounded-2xl overflow-hidden">
-                                            <div className="h-full w-full transform-gpu transition-transform duration-300 ease-out hover:-translate-y-1">
+                                            <div className="relative h-full w-full transform-gpu transition-transform duration-300 ease-out hover:-translate-y-1">
                                                 {item.image ? (
                                                     <ThemeImage
                                                         src={item.image}

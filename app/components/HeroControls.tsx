@@ -2,10 +2,12 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { Maximize2, Minimize2, QrCode } from "lucide-react";
 import DownloadIcon from "../svgFiles/DownloadIcon";
 
 const BROCHURE_URL = "/assets/brochure.pdf";
 const BROCHURE_NAME = "NMIT-Hacks-27-Brochure.pdf";
+const SCANNER_URL = "https://nmithacks.com/scan";
 
 const HeroControls = () => {
     const rootRef = useRef<HTMLDivElement>(null);
@@ -17,10 +19,10 @@ const HeroControls = () => {
         if (!panelRef.current) return;
         const buttons = panelRef.current.querySelectorAll("[data-ctrl]");
         gsap.set(panelRef.current, { pointerEvents: "none" });
-        gsap.set(buttons, { autoAlpha: 0, x: 24, scale: 0.85 });
+        gsap.set(buttons, { autoAlpha: 0, y: 24, scale: 0.85 });
     }, []);
 
-    // Keep the label in sync when fullscreen is exited with Esc
+    // Keep the icon in sync when fullscreen is exited with Esc
     useEffect(() => {
         const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
         document.addEventListener("fullscreenchange", onChange);
@@ -34,7 +36,7 @@ const HeroControls = () => {
         gsap.set(panelRef.current, { pointerEvents: open ? "auto" : "none" });
         gsap.to(buttons, {
             autoAlpha: open ? 1 : 0,
-            x: open ? 0 : 24,
+            y: open ? 0 : 24,
             scale: open ? 1 : 0.85,
             duration: open ? 0.5 : 0.3,
             stagger: open ? { each: 0.07, from: "end" } : 0,
@@ -65,28 +67,41 @@ const HeroControls = () => {
         >
             <div
                 ref={panelRef}
-                className="absolute bottom-0 right-full flex h-16 items-center gap-2"
+                className="absolute bottom-full right-0 flex w-16 flex-col items-center gap-2 pb-2"
             >
+                <a
+                    data-ctrl
+                    href={SCANNER_URL}
+                    aria-label="Scanner"
+                    className="inline-flex size-10 items-center justify-center rounded-full border-2 border-primary-dark bg-primary-dark text-primary-light shadow-[3px_3px_0px_#FFB458] transition-colors duration-150 hover:bg-secondary hover:text-primary-dark"
+                >
+                    <QrCode className="size-4" aria-hidden="true" />
+                </a>
+
                 <a
                     data-ctrl
                     href={BROCHURE_URL}
                     download={BROCHURE_NAME}
-                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-primary-dark bg-primary-dark px-4 py-2 text-xs font-bold text-primary-light shadow-[3px_3px_0px_#FFB458] transition-colors duration-150 hover:bg-secondary hover:text-primary-dark"
+                    aria-label="Download brochure"
+                    className="inline-flex size-10 items-center justify-center rounded-full border-2 border-primary-dark bg-primary-dark text-primary-light shadow-[3px_3px_0px_#FFB458] transition-colors duration-150 hover:bg-secondary hover:text-primary-dark"
                 >
-                    <span className="inline-flex size-4 [&_svg]:size-4">
+                    <span className="inline-flex size-4 [&_svg]:size-4" aria-hidden="true">
                         <DownloadIcon />
                     </span>
-                    Brochure
                 </a>
 
                 <button
                     data-ctrl
                     type="button"
                     onClick={toggleFullscreen}
-                    className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border-2 border-primary-dark bg-secondary px-4 py-2 text-xs font-bold text-primary-dark shadow-[3px_3px_0px_#0F0B14] transition-colors duration-150 hover:bg-white"
+                    aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+                    className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-2 border-primary-dark bg-secondary text-primary-dark shadow-[3px_3px_0px_#0F0B14] transition-colors duration-150 hover:bg-white"
                 >
-                    <span aria-hidden="true">{isFullscreen ? "✕" : "⛶"}</span>
-                    {isFullscreen ? "Exit" : "Fullscreen"}
+                    {isFullscreen ? (
+                        <Minimize2 className="size-4" aria-hidden="true" />
+                    ) : (
+                        <Maximize2 className="size-4" aria-hidden="true" />
+                    )}
                 </button>
             </div>
         </div>

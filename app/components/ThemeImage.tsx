@@ -51,7 +51,7 @@ export default function ThemeImage({
                     setLoaded(true);
                     onError?.(e);
                 }}
-                className={`transition-opacity duration-300 ease-out ${
+                className={`transition-[opacity,transform] duration-300 ease-out ${
                     loaded ? "opacity-100" : "opacity-0"
                 } ${className}`}
                 {...props}

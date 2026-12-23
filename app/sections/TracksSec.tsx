@@ -33,14 +33,15 @@ const TracksSec = () => {
     const [active, setActive] = useState(0);
 
     useLayoutEffect(() => {
-        if (!sectionRef.current) return;
+        const section = sectionRef.current;
+        if (!section) return;
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
                 defaults: { ease: "power4.out" },
                 scrollTrigger: {
-                    trigger: sectionRef.current,
+                    trigger: section,
                     start: "top 85%",
                     once: true,
                 },
@@ -57,11 +58,14 @@ const TracksSec = () => {
                     { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.8, clearProps: "transform" },
                     "-=0.4"
                 );
-        }, sectionRef);
+        }, section);
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
 
-        return () => ctx.revert();
+        return () => {
+            cancelAnimationFrame(rafId);
+            ctx.revert();
+        };
     }, []);
 
     return (

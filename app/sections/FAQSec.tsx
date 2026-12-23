@@ -177,8 +177,11 @@ const FAQSec = () => {
             );
         }, section);
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
-        return () => ctx.revert();
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+        return () => {
+            cancelAnimationFrame(rafId);
+            ctx.revert();
+        };
     }, []);
 
     return (

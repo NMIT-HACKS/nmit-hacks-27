@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  SNACK
+  DINNER
+}
+
+model Participant {
+  id       String    @id @default(cuid())
+  name     String
+  teamName String
+  domain   String
+  email    String    @unique // Always stored lowercased + trimmed
+  qrHash   String    @unique // HMAC-SHA256 hash generated at import
+  meals    MealLog[]
+
+  @@index([teamName])
+  @@index([name])
+}
+
+model MealLog {
+  id            String   @id @default(cuid())
+  participantId String
+  day           Int      // 1, 2, or 3
+  mealType      MealType
+  markedAt      DateTime @default(now())
+
+  participant Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+
+  // DB-level guarantee: 1 claim per person, per day, per meal slot
+  @@unique([participantId, day, mealType])
+}
+
+model Settings {
+  id          Int      @id @default(1) // Singleton row
+  currentDay  Int      @default(1)
+  currentMeal MealType @default(BREAKFAST)
+  coordHash   String   // Hashed coordinator password
+  adminHash   String   // Hashed admin password
+  updatedAt   DateTime @updatedAt
+}

@@ -38,14 +38,15 @@ const CountdownSec = () => {
     const [remaining, setRemaining] = useState<number | null>(null);
 
     useLayoutEffect(() => {
-        if (!sectionRef.current) return;
+        const section = sectionRef.current;
+        if (!section) return;
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
                 defaults: { ease: "power4.out" },
                 scrollTrigger: {
-                    trigger: sectionRef.current,
+                    trigger: section,
                     start: "top 85%",
                     once: true,
                 },
@@ -101,11 +102,14 @@ const CountdownSec = () => {
                     { autoAlpha: 1, scale: 1, stagger: 0.08, duration: 0.4, clearProps: "transform" },
                     "-=0.6"
                 );
-        }, sectionRef);
+        }, section);
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
 
-        return () => ctx.revert();
+        return () => {
+            cancelAnimationFrame(rafId);
+            ctx.revert();
+        };
     }, []);
 
     useEffect(() => {

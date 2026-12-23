@@ -230,7 +230,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                 onClick={toggleMenu}
                 aria-expanded={open}
                 aria-label={open ? "Close menu" : "Open menu"}
-                className={`sm-toggle-btn pointer-events-auto fixed top-5 z-50 inline-flex items-center gap-2 rounded-full border-2 border-primary-primary text-primary hover:-translate-y-0.5 duration-200 px-4 py-2 bg-secondary font-mono text-xs font-black uppercase tracking-wider ${position === "left" ? "left-5" : "right-5"
+                className={`sm-toggle-btn opacity-0 pointer-events-auto fixed top-4 z-50 inline-flex items-center gap-2 rounded-full border-2 border-primary-dark text-primary hover:-translate-y-0.5 duration-200 px-3 py-1.5 sm:top-5 sm:px-4 sm:py-2 bg-secondary font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider ${position === "left" ? "left-3 sm:left-5" : "right-3 sm:right-5"
                     }`}
                 style={{
                     boxShadow: `3px 3px 0px ${COLORS.accent}`,
@@ -256,7 +256,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
             <div
                 ref={preLayersRef}
-                className={`pointer-events-none fixed top-0 bottom-0 z-40 h-full w-full max-w-md sm:max-w-lg ${position === "left" ? "left-0" : "right-0"
+                className={`pointer-events-none absolute top-0 bottom-0 z-40 h-full w-full max-w-md sm:max-w-lg ${position === "left" ? "left-0" : "right-0"
                     }`}
                 aria-hidden="true"
             >
@@ -284,7 +284,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
             <aside
                 ref={panelRef}
-                className={`fixed top-0 z-40 flex h-full w-full max-w-md flex-col overflow-y-auto p-10 pt-24 sm:max-w-lg ${position === "left" ? "left-0 -translate-x-full" : "right-0 translate-x-full"
+                className={`absolute top-0 z-40 flex h-full w-full max-w-md flex-col overflow-y-auto p-10 pt-24 sm:max-w-lg ${position === "left" ? "left-0 -translate-x-full" : "right-0 translate-x-full"
                     } ${open ? "pointer-events-auto" : "pointer-events-none"}`}
                 style={{
                     background: COLORS.darkPanel,

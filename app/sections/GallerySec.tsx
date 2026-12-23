@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ThemeImage from "../components/ThemeImage";
@@ -45,15 +45,33 @@ const GallerySec = () => {
         setActive((prev) => (prev + dir + PHOTOS.length) % PHOTOS.length);
     };
 
+    useEffect(() => {
+        const preload = () => {
+            PHOTOS.forEach((photo) => {
+                const img = new window.Image();
+                img.decoding = "async";
+                img.src = photo.url;
+            });
+        };
+
+        if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+            const id = window.requestIdleCallback(preload, { timeout: 2000 });
+            return () => window.cancelIdleCallback(id);
+        }
+        const timer = setTimeout(preload, 400);
+        return () => clearTimeout(timer);
+    }, []);
+
     useLayoutEffect(() => {
-        if (!sectionRef.current) return;
+        const section = sectionRef.current;
+        if (!section) return;
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
                 defaults: { ease: "power4.out" },
                 scrollTrigger: {
-                    trigger: sectionRef.current,
+                    trigger: section,
                     start: "top 85%",
                     once: true,
                 },
@@ -103,11 +121,14 @@ const GallerySec = () => {
                     },
                     "-=0.7"
                 );
-        }, sectionRef);
+        }, section);
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
 
-        return () => ctx.revert();
+        return () => {
+            cancelAnimationFrame(rafId);
+            ctx.revert();
+        };
     }, []);
 
     return (
@@ -170,7 +191,6 @@ const GallerySec = () => {
                         <div className="relative rounded-3xl border-2 border-primary-dark bg-primary-light text-primary-dark p-3 sm:p-4 shadow-[8px_8px_0px_#0F0B14]">
                             <div className="relative aspect-16/10 rounded-2xl border-2 border-primary-dark overflow-hidden bg-primary-dark text-primary-light flex items-start p-5">
                                 <ThemeImage
-                                    key={current.url}
                                     src={current.url}
                                     alt={`NMIT Hacks ${current.edition}`}
                                     fill
@@ -216,7 +236,7 @@ const GallerySec = () => {
                                         key={item.id}
                                         type="button"
                                         onClick={() => setActive(PHOTOS.findIndex((p) => p.id === item.id))}
-                                        className={`gallery-thumb text-left rounded-2xl border-2 border-primary-dark p-2.5 transition-all duration-150 cursor-pointer ${isCurrent
+                                        className={`gallery-thumb text-left rounded-2xl border-2 border-primary-dark p-2.5 transition-[background-color,color,box-shadow] duration-150 cursor-pointer ${isCurrent
                                             ? "bg-secondary text-primary-dark shadow-[4px_4px_0px_#0F0B14] -translate-y-0.5"
                                             : "bg-primary-light text-primary-dark hover:bg-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#0F0B14]"
                                             }`}

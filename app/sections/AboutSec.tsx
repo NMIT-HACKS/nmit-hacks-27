@@ -29,10 +29,11 @@ const AboutSec = () => {
 
     useLayoutEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
-        if (!sectionRef.current) return;
+        const section = sectionRef.current;
+        if (!section) return;
 
         const counters = Array.from(
-            sectionRef.current.querySelectorAll<HTMLElement>(".about-count")
+            section.querySelectorAll<HTMLElement>(".about-count")
         );
 
         const format = (value: number, el: HTMLElement) => {
@@ -51,7 +52,7 @@ const AboutSec = () => {
             const tl = gsap.timeline({
                 defaults: { ease: "power4.out" },
                 scrollTrigger: {
-                    trigger: sectionRef.current,
+                    trigger: section,
                     start: "top 85%",
                     once: true,
                 },
@@ -92,11 +93,14 @@ const AboutSec = () => {
                     "counters"
                 );
             });
-        }, sectionRef);
+        }, section);
 
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
 
-        return () => ctx.revert();
+        return () => {
+            cancelAnimationFrame(rafId);
+            ctx.revert();
+        };
     }, []);
 
     return (
