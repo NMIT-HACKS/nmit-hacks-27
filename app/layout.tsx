@@ -15,18 +15,19 @@ const spaceMono = Space_Mono({
 const SITE_URL = "https://www.nmithacks.com";
 const SITE_NAME = "NMIT Hacks '27";
 const SITE_DESCRIPTION =
-    "NMIT Hacks '27 is a student-organized, national-level 48-hour hackathon at Nitte Meenakshi Institute of Technology, Bengaluru, from 19th to 21st March 2027. Zero entry fee, mentorship, prizes and free accommodation.";
+    "NMIT Hacks '27: Odyssey of Innovation is a student-organized, national-level 48-hour hackathon at Nitte Meenakshi Institute of Technology, Bengaluru, from 19th to 21st March 2027. Zero entry fee, mentorship, prizes and free accommodation.";
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: `${SITE_NAME} | National-Level 48-Hour Hackathon, Bengaluru`,
+        default: `${SITE_NAME}: Odyssey of Innovation | National-Level 48-Hour Hackathon, Bengaluru`,
         template: `%s | ${SITE_NAME}`,
     },
     description: SITE_DESCRIPTION,
     applicationName: SITE_NAME,
     keywords: [
         "NMIT Hacks",
+        "Odyssey of Innovation",
         "hackathon",
         "hackathon Bengaluru",
         "NMIT hackathon",
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
         type: "website",
         url: SITE_URL,
         siteName: SITE_NAME,
-        title: `${SITE_NAME} | National-Level 48-Hour Hackathon`,
+        title: `${SITE_NAME}: Odyssey of Innovation | National-Level 48-Hour Hackathon`,
         description: SITE_DESCRIPTION,
         locale: "en_IN",
         images: [
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: `${SITE_NAME} | National-Level 48-Hour Hackathon`,
+        title: `${SITE_NAME}: Odyssey of Innovation | National-Level 48-Hour Hackathon`,
         description: SITE_DESCRIPTION,
         site: "@NMIT_Hacks",
         creator: "@NMIT_Hacks",

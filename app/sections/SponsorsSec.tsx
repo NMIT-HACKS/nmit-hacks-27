@@ -132,9 +132,10 @@ const SponsorsSec = () => {
         <section
             ref={sectionRef}
             id="sponsors"
-            className="relative bg-primary-light text-primary-dark border-t-2 border-primary-dark pt-20 md:pt-28 overflow-x-clip"
+            className="relative bg-primary-light text-primary-dark border-t-2 border-primary-dark overflow-x-clip"
         >
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-14 relative">
+            {/* Current sponsors hidden for now; uncomment when ready
+            <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-14 pt-20 md:pt-28 relative">
                 <SparkleIcon className="hidden sm:block size-5 text-primary/40 absolute -top-6 right-12 rotate-12 pointer-events-none" />
                 <SparkleIcon className="hidden md:block size-4 text-secondary absolute top-16 right-1/3 -rotate-12 pointer-events-none" />
 
@@ -154,7 +155,6 @@ const SponsorsSec = () => {
                     </p>
                 </div>
 
-                {/* Platinum Sponsors */}
                 <div className="mb-14">
                     <div className="sponsor-label flex items-center gap-3 mb-6">
                         <span className="inline-flex items-center gap-2 rounded-full border-2 border-primary-dark bg-primary px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-secondary shadow-[2px_2px_0px_#0F0B14]">
@@ -186,7 +186,6 @@ const SponsorsSec = () => {
                                             </span>
                                         </div>
 
-                                        {/* Proud centered logo stage */}
                                         <div className="my-6 flex h-28 sm:h-32 w-full items-center justify-center rounded-2xl border-2 border-primary-dark bg-primary-light px-6 shadow-[4px_4px_0px_#0F0B14] transition-transform duration-200 group-hover:scale-[1.02]">
                                             <div className="flex items-center justify-center text-primary-dark [&_svg]:h-12 sm:[&_svg]:h-14 [&_svg]:w-auto [&_svg]:max-w-44">
                                                 {hasLogo ? (
@@ -214,7 +213,6 @@ const SponsorsSec = () => {
                     </div>
                 </div>
 
-                {/* In-Kind Sponsors */}
                 <div className="pb-20">
                     <div className="sponsor-label flex items-center gap-3 mb-6">
                         <span className="inline-flex items-center gap-2 rounded-full border-2 border-primary-dark bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-primary shadow-[2px_2px_0px_#0F0B14]">
@@ -269,6 +267,7 @@ const SponsorsSec = () => {
                     </div>
                 </div>
             </div>
+            */}
 
             <div className="bg-primary-dark text-primary-light border-t-2 border-primary-dark py-16 sm:py-20 px-5 sm:px-8 lg:px-14">
                 <div className="max-w-5xl mx-auto">

@@ -17,7 +17,7 @@ const HeroSec = () => {
     useLayoutEffect(() => {
         gsap.set(".hero-hacks-pill", { rotation: -3 });
         gsap.set([".hero-edition-badge", ".sm-toggle-btn", ".hero-logo"], { opacity: 0, y: -20 });
-        gsap.set([".hero-word-nmit", ".hero-hacks-pill", ".hero-year", ".hero-detail-line", ".hero-cta"], { opacity: 1 });
+        gsap.set([".hero-word-nmit", ".hero-hacks-pill", ".hero-year", ".hero-theme-title", ".hero-detail-line", ".hero-cta"], { opacity: 1 });
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
@@ -50,6 +50,17 @@ const HeroSec = () => {
                         ease: "back.out(1.5)",
                     },
                     "-=0.55"
+                )
+                .from(
+                    ".hero-theme-title",
+                    {
+                        y: 26,
+                        scale: 0.94,
+                        opacity: 0,
+                        duration: 0.7,
+                        ease: "back.out(1.4)",
+                    },
+                    "-=0.45"
                 )
                 .from(
                     ".hero-detail-line",
@@ -287,6 +298,10 @@ const HeroSec = () => {
                             </span>
                         </span>
                     </h1>
+
+                    <p className="hero-theme-title opacity-0 mt-6 sm:mt-8 font-mono text-lg sm:text-2xl lg:text-3xl font-black uppercase tracking-[0.18em] text-primary-light">
+                        Odyssey of <span className="text-secondary">Innovation</span>
+                    </p>
                 </div>
 
                 <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

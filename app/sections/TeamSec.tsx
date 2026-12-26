@@ -22,11 +22,6 @@ const TEAM_MEMBERS: Record<
     TeamDomain,
     Array<{ name: string; title: string; image: string, instagram: string, linkedin: string }>
 > = {
-    "Tech Team": [
-        { name: "Aditya Sahu", title: "Tech Lead", image: "/assets/team/tech/aditya.webp", instagram: "https://www.instagram.com/_yourstrulyadi_", linkedin: "https://www.linkedin.com/in/aditya-sahu-487a0a332" },
-        { name: "Abhay surya", title: "Tech Mentor", image: "/assets/team/tech/abhay.webp", instagram: "https://www.instagram.com/abhay_surya25/", linkedin: "https://www.linkedin.com/in/abhay-surya-04b846338/" },
-        { name: "Gurucharan", title: "Tech Mentor", image: "/assets/team/tech/gurucharan.webp", instagram: "https://www.instagram.com/guru.ch05/", linkedin: "https://www.linkedin.com/in/gurucharan-maripala/" },
-    ],
     "Social Media Team": [
         { name: "Priyanka", title: "Social Media Co-Lead", image: "/assets/team/socialmedia/priyanka.webp", instagram: "https://www.instagram.com/_.priya.nka._1", linkedin: "https://www.linkedin.com/in/priyanka-kumari-6ba37b328/" },
         { name: "Jiah Ralph", title: "Social Media Co-Lead", image: "/assets/team/socialmedia/jiah.webp", instagram: "https://www.instagram.com/jiahralph", linkedin: "https://www.linkedin.com/in/jiah-ralph-506a83336/" },
@@ -41,6 +36,11 @@ const TEAM_MEMBERS: Record<
         { name: "Rashmika Ramesh", title: "Design Mentor", image: "/assets/team/design/rashmika.webp", instagram: "https://www.instagram.com/rashmika__157", linkedin: "https://www.linkedin.com/in/rashmika157" },
         { name: "Kusheen Dhar", title: "Design Mentor", image: "/assets/team/design/kusheen.webp", instagram: "https://www.instagram.com/kush_____n/", linkedin: "https://www.linkedin.com/in/kusheen-dhar-129ab22b6/" },
     ],
+    "Tech Team": [
+        { name: "Aditya Sahu", title: "Tech Lead", image: "/assets/team/tech/aditya.webp", instagram: "https://www.instagram.com/_yourstrulyadi_", linkedin: "https://www.linkedin.com/in/aditya-sahu-487a0a332" },
+        { name: "Abhay surya", title: "Tech Mentor", image: "/assets/team/tech/abhay.webp", instagram: "https://www.instagram.com/abhay_surya25/", linkedin: "https://www.linkedin.com/in/abhay-surya-04b846338/" },
+        { name: "Gurucharan", title: "Tech Mentor", image: "/assets/team/tech/gurucharan.webp", instagram: "https://www.instagram.com/guru.ch05/", linkedin: "https://www.linkedin.com/in/gurucharan-maripala/" },
+    ],
     "Operations Team": [
         { name: "M Lalith Kumar", title: "Operations Co-Lead", image: "/assets/team/operation/lalith.webp", instagram: "https://www.instagram.com/lalith____143/", linkedin: "https://www.linkedin.com/in/lalithkumarm143/" },
         { name: "Amrutha H", title: "Operations Co-Lead", image: "/assets/team/operation/amrutha.webp", instagram: "https://www.instagram.com/amrutha_rao____", linkedin: "https://www.linkedin.com/in/amrutha-h-01705a330" },
@@ -51,10 +51,12 @@ const TEAM_MEMBERS: Record<
     ],
     "Sponsorship Team": [
         { name: "Komal", title: "Sponsorship Lead", image: "/assets/team/sponsorship/komal.webp", instagram: "https://www.instagram.com/komal__7307_", linkedin: "https://www.linkedin.com/in/komal-7307-" },
+        { name: "Aryan M Manay", title: "Sponsorship Co-Lead", image: "/assets/team/sponsorship/aryan.webp", instagram: "https://www.instagram.com/lwky_ary.n", linkedin: "#" },
         { name: "Neelanshu Ranjan", title: "Sponsorship Mentor", image: "/assets/team/sponsorship/neelanshu.webp", instagram: "https://www.instagram.com/neelanshu.ranjan", linkedin: "https://www.linkedin.com/in/neelanshu-ranjan/" },
     ],
     "Content&Platform Team": [
         { name: "Rajesh Kannan R", title: "Content&Platform Co-Lead", image: "/assets/team/content-platform/rajesh.webp", instagram: "https://www.instagram.com/rajeshkannan164", linkedin: "https://www.linkedin.com/in/rajesh-kannan-0258b0384" },
+        { name: "Shubha Priyam", title: "Content&Platform Co-Lead", image: "/assets/team/content-platform/shubha.webp", instagram: "https://www.instagram.com/shubha_1510_", linkedin: "https://www.linkedin.com/in/shubha-priyam-61b964363/" },
         { name: "Divyajyothi J", title: "Content&Platform Core", image: "/assets/team/content-platform/divyajyothi.webp", instagram: "https://www.instagram.com/divyajyothi_djms", linkedin: "https://www.linkedin.com/in/divyajyothi-j-137542379/" },
         { name: "Kanishka Khaitan", title: "Content&Platform Mentor", image: "/assets/team/content-platform/kanishka.webp", instagram: "https://www.instagram.com/__kanishka__khaitan/", linkedin: "https://www.linkedin.com/in/kanishka-khaitan/" },
         { name: "Inaya Firdous", title: "Content&Platform Mentor", image: "/assets/team/content-platform/inaya.webp", instagram: "https://www.instagram.com/inayafir", linkedin: "https://www.linkedin.com/in/inayafirdous/" },

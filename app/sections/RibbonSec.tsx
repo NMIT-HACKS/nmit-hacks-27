@@ -14,6 +14,8 @@ const RibbonSec = () => {
                     <span className="inline-flex items-center gap-4 whitespace-nowrap">
                         NMIT HACKS 10TH EDITION
                         <SparkleIcon className="inline-block size-4 shrink-0" />
+                        ODYSSEY OF INNOVATION
+                        <SparkleIcon className="inline-block size-4 shrink-0" />
                         CELEBRATING A DECADE SINCE 2018
                         <SparkleIcon className="inline-block size-4 shrink-0" />
                         9,000+ APPLICATIONS

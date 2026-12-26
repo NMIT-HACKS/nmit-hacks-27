@@ -8,22 +8,27 @@ import ThemeImage from "../components/ThemeImage";
 const TRACKS = [
     {
         name: "AI / ML",
+        description: "Build intelligent models and automations that learn from data.",
         image: "/assets/tracks/1_aiml.webp",
     },
     {
         name: "IOT",
+        description: "Connect sensors and smart hardware to solve real-world problems.",
         image: "/assets/tracks/2_iot.webp",
     },
     {
         name: "Cybersecurity",
+        description: "Defend systems, spot vulnerabilities, and secure digital infrastructure.",
         image: "/assets/tracks/3_cybersecurity.webp",
     },
     {
         name: "Game Dev",
+        description: "Design interactive worlds, mechanics, and playable experiences.",
         image: "/assets/tracks/4_gamedev.webp",
     },
     {
         name: "Open Innovation",
+        description: "No boundaries—turn any bold idea into a working prototype.",
         image: "/assets/tracks/5_openinno.webp",
     },
 ];
@@ -133,13 +138,18 @@ const TracksSec = () => {
                                 </span>
 
                                 <div
-                                    className={`absolute top-12 left-5 right-5 md:top-14 md:left-7 md:right-7 flex gap-2 items-center text-primary-light transition-all duration-500 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+                                    className={`absolute top-12 left-5 md:top-14 md:left-7 max-w-[55%] sm:max-w-[50%] md:max-w-64 flex flex-col gap-2.5 text-primary-light transition-all duration-500 ease-out ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
                                         }`}
                                 >
-                                    <span className="text-4xl sm:text-4xl font-black text-secondary">|</span>
-                                    <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-none">
-                                        {track.name}
-                                    </h3>
+                                    <div className="flex gap-2 items-center">
+                                        <span className="text-4xl sm:text-4xl font-black text-secondary">|</span>
+                                        <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-none">
+                                            {track.name}
+                                        </h3>
+                                    </div>
+                                    <p className="font-sans text-sm sm:text-base text-primary-light/85 leading-snug">
+                                        {track.description}
+                                    </p>
                                 </div>
                             </button>
                         );

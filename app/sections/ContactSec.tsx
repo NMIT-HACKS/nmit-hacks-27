@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DiscordIcon, GithubIcon, InstagramIcon, LinkedinIcon, MailIcon, XIcon } from "../svgFiles/SocialIcons";
@@ -17,6 +17,27 @@ const SOCIALS = [
 
 const ContactSec = () => {
     const sectionRef = useRef<HTMLElement>(null);
+    const scrollTimerRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (scrollTimerRef.current !== null) {
+                window.clearTimeout(scrollTimerRef.current);
+            }
+        };
+    }, []);
+
+    const handleSponsorClick = () => {
+        const target = document.getElementById("sponsor-slabs");
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        if (scrollTimerRef.current !== null) {
+            window.clearTimeout(scrollTimerRef.current);
+        }
+        scrollTimerRef.current = window.setTimeout(() => {
+            window.dispatchEvent(new CustomEvent("open-sponsor-modal"));
+        }, 1300);
+    };
 
     useLayoutEffect(() => {
         const section = sectionRef.current;
@@ -172,6 +193,22 @@ const ContactSec = () => {
                                     <p className="text-sm font-bold leading-tight">HackCulture Portal</p>
                                 </div>
                             </a>
+
+                            <button
+                                type="button"
+                                onClick={handleSponsorClick}
+                                className="contact-cta inline-flex items-center gap-3 rounded-xl border-2 border-secondary bg-primary text-primary-light px-5 py-3 text-left shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458] cursor-pointer"
+                            >
+                                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-secondary text-primary-dark">
+                                    <SparkleIcon className="size-3.5" />
+                                </span>
+                                <div>
+                                    <p className="text-[10px] uppercase tracking-wider font-bold text-secondary">
+                                        Partner With Us
+                                    </p>
+                                    <p className="text-sm font-bold leading-tight">Become a Sponsor</p>
+                                </div>
+                            </button>
                         </div>
                     </div>
                 </div>

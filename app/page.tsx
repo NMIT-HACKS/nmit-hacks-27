@@ -27,8 +27,8 @@ export default function Home() {
             <GallerySec />
             <TracksSec />
             <PrizesSec />
-            <PreSponsorshipSec />
             <SponsorsSec />
+            <PreSponsorshipSec />
             <EventTimelineSec />
             <PastTimelineSec />
             <TeamSec />

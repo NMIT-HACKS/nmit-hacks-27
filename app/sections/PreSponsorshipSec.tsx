@@ -1,12 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CurvedStepArrow from "../svgFiles/CurvedStepArrow";
 import SparkleIcon from "../svgFiles/SparkleIcon";
 import SponsorChart from "../svgFiles/SponsorChart";
 import DownloadIcon from "../svgFiles/DownloadIcon";
+import SponsorFormModal from "../components/SponsorFormModal";
 
 const SLABS = [
     {
@@ -86,6 +87,13 @@ const SLABS = [
 
 const PreSponsorshipSec = () => {
     const sectionRef = useRef<HTMLElement>(null);
+    const [isSponsorModalOpen, setIsSponsorModalOpen] = useState(false);
+
+    useEffect(() => {
+        const handleOpenModal = () => setIsSponsorModalOpen(true);
+        window.addEventListener("open-sponsor-modal", handleOpenModal);
+        return () => window.removeEventListener("open-sponsor-modal", handleOpenModal);
+    }, []);
 
     useLayoutEffect(() => {
         const section = sectionRef.current;
@@ -181,13 +189,14 @@ const PreSponsorshipSec = () => {
                             <span><DownloadIcon /></span>
                         </a>
 
-                        <a
-                            href="#contact"
-                            className="sponsor-cta w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-primary-dark text-primary-light px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458] active:translate-x-1 active:translate-y-1 active:shadow-none"
+                        <button
+                            type="button"
+                            onClick={() => setIsSponsorModalOpen(true)}
+                            className="sponsor-cta w-fit inline-flex items-center gap-2.5 rounded-full border-2 border-primary-dark bg-primary-dark text-primary-light px-6 py-3 text-sm font-bold shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458] active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer"
                         >
                             <span>Become a Sponsor</span>
                             <span>↗</span>
-                        </a>
+                        </button>
                     </div>
                 </div>
 
@@ -239,6 +248,11 @@ const PreSponsorshipSec = () => {
                     ))}
                 </div>
             </div>
+
+            <SponsorFormModal
+                isOpen={isSponsorModalOpen}
+                onClose={() => setIsSponsorModalOpen(false)}
+            />
         </section>
     );
 };

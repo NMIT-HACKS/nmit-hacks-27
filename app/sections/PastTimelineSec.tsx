@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import SparkleIcon from "../svgFiles/SparkleIcon";
+import TopRightArrowIcon from "../svgFiles/TopRightArrowIcon";
 import ThemeImage from "../components/ThemeImage";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -16,6 +17,8 @@ const EDITIONS = [
         description:
             "With 7,100+ registrations, cutting-edge tech sessions on Gemini and GitHub Copilot, and unexpected midnight surprises, the 9th edition made its mark.",
         image: "/assets/gallery/2026/logo.webp",
+        overviewUrl: "https://nmithacks26.devfolio.co/overview",
+        projectsUrl: "https://nmithacks26.devfolio.co/projects",
     },
     {
         editionName: "8th Edition • 2025",
@@ -23,6 +26,8 @@ const EDITIONS = [
         description:
             "Teamed up with Major League Hacking (MLH) to expand the tech experience, pulling in 5,800+ registrations and 3,600+ idea submissions.",
         image: "/assets/gallery/2025/logo.webp",
+        overviewUrl: "https://nmithacks25.devfolio.co/overview",
+        projectsUrl: "https://nmithacks25.devfolio.co/projects",
     },
     {
         editionName: "7th Edition • 2024",
@@ -30,6 +35,8 @@ const EDITIONS = [
         description:
             "Built its entire identity around a super-volcano narrative, turning the edition's promo into something hard to forget.",
         image: "/assets/gallery/2024/logo.webp",
+        overviewUrl: "https://nmithacks24.devfolio.co/overview",
+        projectsUrl: "https://nmithacks24.devfolio.co/projects",
     },
 ];
 
@@ -200,6 +207,29 @@ const PastTimelineSec = () => {
                                         >
                                             {item.description}
                                         </p>
+                                        <div
+                                            className={`flex flex-wrap items-center gap-3 pt-2 ${isEven ? "md:justify-end" : "md:justify-start"
+                                                }`}
+                                        >
+                                            <a
+                                                href={item.overviewUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 rounded-full border-2 border-secondary bg-secondary px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-primary-dark transition-transform duration-200 hover:-translate-y-0.5"
+                                            >
+                                                <span>Overview</span>
+                                                <TopRightArrowIcon />
+                                            </a>
+                                            <a
+                                                href={item.projectsUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 rounded-full border-2 border-secondary/60 px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-primary-light transition-colors duration-200 hover:border-secondary hover:bg-secondary/10"
+                                            >
+                                                <span>Projects</span>
+                                                <TopRightArrowIcon />
+                                            </a>
+                                        </div>
                                     </div>
 
                                     <div

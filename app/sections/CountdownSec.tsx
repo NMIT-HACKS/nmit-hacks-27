@@ -163,7 +163,7 @@ const CountdownSec = () => {
 
             <div className="max-w-6xl mx-auto rounded-3xl border-2 border-primary-dark bg-primary-light p-6 sm:p-10 md:p-14 shadow-[8px_8px_0px_#0F0B14] text-center">
                 <span className="countdown-badge inline-block rounded-full border-2 border-primary-dark bg-secondary px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider shadow-[2px_2px_0px_#0F0B14]">
-                    19th MARCH 2027 • NMIT BENGALURU
+                    19th MARCH 2027 • ODYSSEY OF INNOVATION • NMIT BENGALURU
                 </span>
 
                 <p className="countdown-title mt-4 text-sm sm:text-base font-bold uppercase tracking-[0.18em] text-primary-dark/75">
