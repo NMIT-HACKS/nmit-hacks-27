@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DiscordIcon, GithubIcon, InstagramIcon, LinkedinIcon, MailIcon, XIcon } from "../svgFiles/SocialIcons";
@@ -18,14 +18,29 @@ const SOCIALS = [
 const ContactSec = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const scrollTimerRef = useRef<number | null>(null);
+    const hackCultureTimerRef = useRef<number | null>(null);
+    const [hackCultureComingSoon, setHackCultureComingSoon] = useState(false);
 
     useEffect(() => {
         return () => {
             if (scrollTimerRef.current !== null) {
                 window.clearTimeout(scrollTimerRef.current);
             }
+            if (hackCultureTimerRef.current !== null) {
+                window.clearTimeout(hackCultureTimerRef.current);
+            }
         };
     }, []);
+
+    const handleHackCultureClick = () => {
+        setHackCultureComingSoon(true);
+        if (hackCultureTimerRef.current !== null) {
+            window.clearTimeout(hackCultureTimerRef.current);
+        }
+        hackCultureTimerRef.current = window.setTimeout(() => {
+            setHackCultureComingSoon(false);
+        }, 2500);
+    };
 
     const handleSponsorClick = () => {
         const target = document.getElementById("sponsor-slabs");
@@ -177,22 +192,23 @@ const ContactSec = () => {
                                 </div>
                             </a>
 
-                            <a
-                                href="https://hackculture.dev/nmit-hacks"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="contact-cta inline-flex items-center gap-3 rounded-xl border-2 border-primary-light bg-primary-light text-primary-dark px-5 py-3 text-left shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458]"
+                            <button
+                                type="button"
+                                onClick={handleHackCultureClick}
+                                className="contact-cta inline-flex items-center gap-3 rounded-xl border-2 border-primary-light bg-primary-light text-primary-dark px-5 py-3 text-left shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458] cursor-pointer"
                             >
                                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary-dark text-secondary text-xs font-bold">
                                     ↗
                                 </span>
                                 <div>
                                     <p className="text-[10px] uppercase tracking-wider font-bold opacity-75">
-                                        Register &amp; Team Up
+                                        {hackCultureComingSoon ? "Stay Tuned" : "Register & Team Up"}
                                     </p>
-                                    <p className="text-sm font-bold leading-tight">HackCulture Portal</p>
+                                    <p className="text-sm font-bold leading-tight">
+                                        {hackCultureComingSoon ? "Coming Soon!" : "HackCulture Portal"}
+                                    </p>
                                 </div>
-                            </a>
+                            </button>
 
                             <button
                                 type="button"

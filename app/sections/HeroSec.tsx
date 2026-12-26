@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import GradientASCII from "@/app/components/GradientASCII";
 import EditionBadge from "../components/EditionBadge";
@@ -13,6 +14,26 @@ import HeroControls from "../components/HeroControls";
 const HeroSec = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const titleStageRef = useRef<HTMLDivElement>(null);
+    const [registerComingSoon, setRegisterComingSoon] = useState(false);
+    const comingSoonTimerRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (comingSoonTimerRef.current !== null) {
+                window.clearTimeout(comingSoonTimerRef.current);
+            }
+        };
+    }, []);
+
+    const handleRegisterClick = () => {
+        setRegisterComingSoon(true);
+        if (comingSoonTimerRef.current !== null) {
+            window.clearTimeout(comingSoonTimerRef.current);
+        }
+        comingSoonTimerRef.current = window.setTimeout(() => {
+            setRegisterComingSoon(false);
+        }, 2500);
+    };
 
     useLayoutEffect(() => {
         gsap.set(".hero-hacks-pill", { rotation: -3 });
@@ -209,7 +230,7 @@ const HeroSec = () => {
         });
     };
 
-    const handleCtaEnter = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const handleCtaEnter = (e: React.MouseEvent<HTMLElement>) => {
         const arrow = e.currentTarget.querySelector(".cta-arrow");
         const sweep = e.currentTarget.querySelector(".cta-underline-sweep");
         const direction = arrow?.getAttribute("data-direction");
@@ -226,7 +247,7 @@ const HeroSec = () => {
         }
     };
 
-    const handleCtaLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const handleCtaLeave = (e: React.MouseEvent<HTMLElement>) => {
         const arrow = e.currentTarget.querySelector(".cta-arrow");
         const sweep = e.currentTarget.querySelector(".cta-underline-sweep");
         gsap.to(e.currentTarget, { y: 0, duration: 0.25, ease: "power2.out" });
@@ -324,26 +345,31 @@ const HeroSec = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-8 sm:gap-10">
-                        <a
-                            href="#"
+                        <button
+                            type="button"
+                            onClick={handleRegisterClick}
                             onMouseEnter={handleCtaEnter}
                             onMouseLeave={handleCtaLeave}
-                            className="hero-cta opacity-0 group relative inline-flex items-center gap-2.5 pb-2 font-mono text-base font-black uppercase tracking-wider text-secondary sm:text-lg"
+                            className="hero-cta opacity-0 group relative inline-flex cursor-pointer items-center gap-2.5 pb-2 font-mono text-base font-black uppercase tracking-wider text-secondary sm:text-lg"
                         >
-                            <span>Register now</span>
+                            <span>{registerComingSoon ? "Coming soon!" : "Register now"}</span>
                             <span data-direction="top-right" className="cta-arrow inline-block text-xl leading-none"><TopRightArrowIcon /></span>
                             <span className="hero-cta-line absolute bottom-0 left-0 h-[3px] w-full bg-secondary" />
-                        </a>
+                        </button>
 
-                        <a
-                            href="#tracks"
+                        <Link
+                            href="/pass"
                             onMouseEnter={handleCtaEnter}
                             onMouseLeave={handleCtaLeave}
-                            className="hero-cta opacity-0 group relative inline-flex items-center gap-2.5 pb-2 font-mono text-base font-bold uppercase tracking-wider text-primary-light sm:text-lg"
+                            className="hero-cta opacity-0 group relative inline-flex items-center gap-2 pb-2 font-mono text-base font-bold uppercase tracking-wider text-primary-light sm:text-lg"
+                            title="For registered participants only"
                         >
-                            <span>Explore tracks</span>
-                            <span data-direction="right" className="cta-arrow inline-block text-xl leading-none"><ArrowRightIcon /></span>
-                        </a>
+                            <span>View pass</span>
+                            <span className="rounded-full border border-secondary/60 px-2 py-0.5 text-[10px] font-bold tracking-widest text-secondary">
+                                Participants
+                            </span>
+                            <span data-direction="top-right" className="cta-arrow inline-block text-xl leading-none"><TopRightArrowIcon /></span>
+                        </Link>
                     </div>
                 </div>
             </div>

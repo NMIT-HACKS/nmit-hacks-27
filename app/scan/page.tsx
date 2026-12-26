@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { prisma } from "@/app/lib/prisma";
 import { getStaffRole } from "@/app/lib/staff-auth";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 async function ScanContent() {
+  await connection();
   const role = await getStaffRole();
 
   if (!role) {

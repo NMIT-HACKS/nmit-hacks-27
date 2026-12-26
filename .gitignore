@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 /app/generated/prisma
+
+# participant CSVs
+prisma/participants.csv
+prisma/participants.example.csv

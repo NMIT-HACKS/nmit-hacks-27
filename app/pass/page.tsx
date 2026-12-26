@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { auth } from "@/auth";
 import { prisma } from "@/app/lib/prisma";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 async function PassContent() {
+  await connection();
   const session = await auth();
   const rawEmail = session?.user?.email;
 
