@@ -27,6 +27,7 @@ const TEAM_MEMBERS: Record<
         { name: "Jiah Ralph", title: "Social Media Co-Lead", image: "/assets/team/socialmedia/jiah.webp", instagram: "https://www.instagram.com/jiahralph", linkedin: "https://www.linkedin.com/in/jiah-ralph-506a83336/" },
         { name: "Ananya Vishlavat", title: "Social Media Core", image: "/assets/team/socialmedia/ananya.webp", instagram: "https://www.instagram.com/_ananyavishlavat_", linkedin: "https://www.linkedin.com/in/ananya-teja-vishlavat-9a1906378/" },
         { name: "Shreyansh Singh", title: "Social Media Mentor", image: "/assets/team/socialmedia/shreyansh.webp", instagram: "https://www.instagram.com/shreyansh_0505", linkedin: "https://www.linkedin.com/in/shreyansh-singh-424b0833a/" },
+        { name: "Anshika", title: "Social Media Mentor", image: "/assets/team/socialmedia/anshika.webp", instagram: "https://www.instagram.com/_anshika.singh_7/", linkedin: "https://www.linkedin.com/in/anshika-singh-781875281/" },
         { name: "Kolli Sathvi", title: "Social Media Mentor", image: "/assets/team/socialmedia/sathvi.webp", instagram: "https://www.instagram.com/sathvi_30", linkedin: "https://www.linkedin.com/in/kolli-sathvi-9ba007352/" },
     ],
     "Design Team": [
@@ -60,6 +61,8 @@ const TEAM_MEMBERS: Record<
         { name: "Divyajyothi J", title: "Content&Platform Core", image: "/assets/team/content-platform/divyajyothi.webp", instagram: "https://www.instagram.com/divyajyothi_djms", linkedin: "https://www.linkedin.com/in/divyajyothi-j-137542379/" },
         { name: "Kanishka Khaitan", title: "Content&Platform Mentor", image: "/assets/team/content-platform/kanishka.webp", instagram: "https://www.instagram.com/__kanishka__khaitan/", linkedin: "https://www.linkedin.com/in/kanishka-khaitan/" },
         { name: "Inaya Firdous", title: "Content&Platform Mentor", image: "/assets/team/content-platform/inaya.webp", instagram: "https://www.instagram.com/inayafir", linkedin: "https://www.linkedin.com/in/inayafirdous/" },
+        { name: "Prakhyath Kudva", title: "Content&Platform Mentor", image: "/assets/team/content-platform/prakhyath.webp", instagram: "https://www.instagram.com/prakhyath.kudva", linkedin: "https://www.linkedin.com/in/prakhyath-kudva-bb009b274/" },
+        { name: "Anu", title: "Content&Platform Mentor", image: "/assets/team/content-platform/anu.webp", instagram: "#", linkedin: "#" },
     ],
 };
 
