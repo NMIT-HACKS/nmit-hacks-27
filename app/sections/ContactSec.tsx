@@ -198,14 +198,11 @@ const ContactSec = () => {
                                 className="contact-cta inline-flex items-center gap-3 rounded-xl border-2 border-primary-light bg-primary-light text-primary-dark px-5 py-3 text-left shadow-[4px_4px_0px_#FFB458] transition-all duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_#FFB458] cursor-pointer"
                             >
                                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary-dark text-secondary text-xs font-bold">
-                                    ↗
+                                    <TopRightArrowIcon />
                                 </span>
                                 <div>
-                                    <p className="text-[10px] uppercase tracking-wider font-bold opacity-75">
-                                        {hackCultureComingSoon ? "Stay Tuned" : "Register & Team Up"}
-                                    </p>
                                     <p className="text-sm font-bold leading-tight">
-                                        {hackCultureComingSoon ? "Coming Soon!" : "HackCulture Portal"}
+                                        {hackCultureComingSoon ? "Coming Soon! Stay Tuned!" : "Register & Team Up"}
                                     </p>
                                 </div>
                             </button>
